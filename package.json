@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "lucide-static": "^1.91.0",
+    "playwright": "^1.66.0"
+  },
+  "name": "tactile-ui",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/prompt.cjs && node tests/studio.cjs"
+  }
+}

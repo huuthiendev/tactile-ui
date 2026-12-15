@@ -1,0 +1,18 @@
+const fs=require('fs'), read=p=>fs.readFileSync(p,'utf8')
+const names='volume-x volume-2 moon sun rotate-ccw gauge chevron-down check x arrow-up-right arrow-down-left wallet chart-no-axes-column equal music-2 flame timer sliders-horizontal plane smile download toggle-right heart lock-keyhole lock-keyhole-open pause play skip-forward skip-back plus minus wind coffee bluetooth wifi bell send move-right delete refresh-cw arrow-right maximize-2 minimize-2 repeat-2 circle-check arrow-up headphones cloud-download cloud-check sparkles chart-spline chart-pie chart-column-big radar grid-3x3 search table-2 folder-tree folder folder-open file-text file-image film chevron-left chevron-right chevrons-up-down arrow-down pencil calendar-days star list-checks settings-2 wallet-cards filter list-filter credit-card truck shopping-bag lamp-desk camera keyboard cable speaker laptop info triangle-alert circle-x message-circle undo-2 trash-2 archive link-2 terminal columns-2 arrow-left copy'.split(' ')
+const icons=names.map(n=>{let p='node_modules/lucide-static/icons/'+n+'.svg';return '<symbol id="i-'+n+'" viewBox="0 0 24 24">'+read(p).split(/<svg[^>]+>/)[1].split('</svg>')[0]+'</symbol>'}).join('')
+const source=name=>read('src/'+name)
+const section=name=>source(name).trimEnd()+'\n\n'
+const studio=source('studio.js').replace('/*PROMPT*/',()=>source('prompt.js'))
+const app=section('app.js')
+ .replace('/*MOTION*/',()=>source('motion.js'))
+ .replace('/*FEEDBACK*/',()=>section('feedback.js'))
+ .replace('/*CONTROLS*/',()=>section('controls.js'))
+ .replace('/*GALLERY*/',()=>section('gallery.js'))
+const css=source('style.css')+'\n'+source('gallery.css')+source('studio.css')+source('prompt.css')
+let file=source('index.html')
+ .replace('/*CSS*/',()=>css)
+ .replace('/*JS*/',()=>app+'\n;(()=>{\n'+studio+'\n})()\n')
+ .replace('SYMBOLS',()=>icons).replace('FONTDATA',fs.readFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2').toString('base64'))
+file+='\n<!--\n'+['lucide-static','@fontsource-variable/inter'].map(n=>read('node_modules/'+n+'/LICENSE').replaceAll('--','—')).join('\n')+'\n-->'
+fs.writeFileSync('index.html',file)

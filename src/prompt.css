@@ -1,0 +1,71 @@
+#studio #applyPair{background:var(--well);color:var(--fg);padding:0 14px}
+#studio .prompt-copy,.prompt-copy{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:13px;font-weight:580;padding:0 16px;height:41px;background:var(--ink);color:var(--inv);gap:8px}
+.prompt-copy .i,.prompt-view .i,#presetLink .i{width:16px;height:16px}
+#studio .s-actions .prompt-copy:hover,.prompt-copy:hover{background:var(--ink);opacity:.86}
+#galleryPrompt{font-size:13px;padding:8px}
+#galleryPrompt:hover,#presetLink:hover{color:var(--fg);background:var(--well)}
+#galleryCopy{margin-right:7px}
+#promptWindow{width:min(600px,94vw);max-height:92dvh;border-radius:23px;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--fg)}
+.prompt-body{padding:25px 27px;display:flex;flex-direction:column;gap:12px}
+.prompt-head,.p-bottom,#promptWindow label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prompt-head h2{font-size:23px;font-weight:660;letter-spacing:-.04em;margin:0 0 5px}
+.prompt-body p{margin:0;color:var(--dim);line-height:1.5;font-size:13px}
+#promptClose{align-self:flex-start;flex:none}
+.p-scopes{display:flex;padding:4px;border-radius:13px;background:var(--well);gap:3px;margin:5px 0 0}
+.p-scopes button{font-size:13px;flex:1;border-radius:10px;min-height:34px;color:var(--dim)}
+.p-scopes button[aria-pressed=true]{background:var(--raised);box-shadow:var(--sh);color:var(--fg)}
+#promptWindow label{font-weight:600;margin:6px 0 -5px}
+#promptWindow small{font-weight:440;font-size:12px;color:var(--dim)}
+#promptWindow textarea,#manualLink{resize:vertical;width:100%;padding:12px 14px;font:400 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.015em;border:1px solid var(--line);background:var(--card);border-radius:12px;color:var(--fg);cursor:text}
+#promptWindow #promptOutput{background:var(--well);height:clamp(150px,31vh,324px);font-size:13px;line-height:1.6}
+#promptWindow #promptNotice{font-size:12px;min-height:18px}
+.p-bottom{margin-top:4px}
+#presetLink{font-size:13px;height:38px;padding:0 8px;color:var(--dim);border-radius:10px}
+#copiedNote{position:fixed;z-index:20;bottom:22px;left:50%;transform:translate(-50%,9px);padding:12px 18px;border-radius:15px;background:var(--ink);color:var(--inv);box-shadow:var(--sh);font-size:13px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s;max-width:92vw;text-align:center;width:max-content}
+#copiedNote.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:880px){
+ #galleryCopy span,#galleryPrompt span{display:none}
+ #galleryCopy,#galleryPrompt{width:36px;height:36px;padding:0;border-radius:10px;margin:0}
+}
+@media(max-width:760px){
+ #studio #applyPair,#studio .prompt-copy{font-size:12px;padding:0 10px;height:36px}
+ .studio-top .s-actions{gap:5px}
+ .studio-top .s-actions #resetPair{width:30px;padding:0}
+ .studio-top .s-actions button .i{display:none}
+ .studio-top .s-actions #resetPair .i{display:block}
+ .prompt-body{padding:19px;gap:10px}
+ .prompt-head h2{font-size:21px}
+ #promptWindow #brief{font-size:16px}
+}
+@media(max-width:480px){
+ #edit-pair span{max-width:36vw;overflow:hidden;text-overflow:ellipsis}
+ .bar .divider,.bar #edit-pair svg{display:none}
+ #studio .studio-top:has(#cancelPair:not([hidden])) strong{display:none}
+ #studio .studio-top:has(#cancelPair:not([hidden])) .s-actions{width:100%;justify-content:space-between}
+ #studio .s-actions button{gap:4px}
+ #studio .studio-top strong{font-size:17px}
+ #studio .studio-top strong svg{width:19px}
+ .p-scopes button,#presetLink,#copyFull{font-size:12px;padding:0 7px;gap:5px}
+ .p-scopes button{padding:0}
+ .prompt-body{padding:15px}
+ .prompt-head p{font-size:12px}
+ .s-line.player{flex-wrap:wrap}
+}
+@media(max-width:365px){
+ #studio #applyPair,#studio .prompt-copy{padding:0 7px}
+ #studio .studio-top strong svg,.p-bottom .i{display:none}
+ #edit-pair span{max-width:30vw}
+ .p-scopes button{font-size:11px}
+ .bar .tools{gap:1px}
+}
+@media(prefers-reduced-motion:reduce){#copiedNote{transition:none}}
+@media(max-width:480px){
+ .bar #edit-pair{min-width:0;flex:0 1 auto}
+ .bar #edit-pair span{min-width:0;max-width:100%}
+ .bar>.tools{flex:none;margin-left:6px}
+}
+@media(max-width:365px){
+ .bar #edit-pair span{display:none}
+ .bar #edit-pair svg{display:block}
+ .bar #edit-pair{height:36px;width:36px;border-radius:10px}
+}
