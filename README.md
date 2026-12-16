@@ -30,8 +30,6 @@ Run `npm run build` after changing Studio to refresh the packaged demo and sourc
 
 Download [Forma](examples/Forma.html) and open it locally to try Luma with Cascade at 1×. Use Replay to watch the charts and order rows animate. The dashboard uses sample store data and works offline in both themes.
 
-[Watch Studio and Forma side by side](examples/Studio-vs-Forma.mp4)
-
 ## Visual styles
 
 Studio includes ten styles. Luma, Aura and Pop are the three original presets.
