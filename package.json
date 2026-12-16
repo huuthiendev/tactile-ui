@@ -10,6 +10,6 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node tests/prompt.cjs && node tests/studio.cjs && node tests/looks.cjs && node tests/skill.cjs"
+    "test": "node tests/guide.cjs && node tests/prompt.cjs && node tests/studio.cjs && node tests/looks.cjs && node tests/skill.cjs"
   }
 }

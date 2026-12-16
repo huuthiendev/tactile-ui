@@ -18,7 +18,19 @@ Still disables decorative motion. System reduced-motion preferences take precede
 
 [skills/tactile-ui](skills/tactile-ui/SKILL.md) is self-contained. Install the whole folder in your agent's skills directory. Codex can use `$tactile-ui Apply Luma + Cascade (1×) to the current pages in light and dark modes.` The skill also understands Studio's `@tactile-ui` text. Use the native skill picker if your agent treats @ as a file mention.
 
-The helper needs Node.js and no npm dependencies. It prints the light and dark reference URLs. An optional second argument exports the scoped stylesheet, browser module, icons and license notices to a fresh directory.
+### Persistent project design
+
+On first application, the skill creates `TACTITLE.md` in the target app and links it from `AGENTS.md`. Future UI requests inherit the saved visual and motion rules in agents that follow those instructions. Record project-specific components, scope and exceptions under **Project decisions**. Keep both files in the target project.
+
+To generate only the guide and instruction link, run this from the Studio checkout with your app directory.
+
+```sh
+node skills/tactile-ui/scripts/guide.cjs 'Orbit + Cascade (1×)' /absolute/path/to/app
+```
+
+Reapplying a preset updates the generated section and preserves notes outside it. If the guide has manual edits inside the generated section or is independently maintained, reconcile those changes manually.
+
+The preset helper needs Node.js and no npm dependencies. It prints the light and dark reference URLs. An optional second argument exports the scoped stylesheet, browser module, icons and license notices to a fresh directory.
 
 ```sh
 node skills/tactile-ui/scripts/preset.cjs 'Luma + Cascade (1×)'
