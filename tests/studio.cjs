@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.goto('file://'+require('path').resolve(__dirname,'../index.html'))
  await wait(450)
  assert.equal(await p.locator('.tile').count(),26)
- await click('#comparePair');await click('[data-look-choice=editorial]')
+ await click('#comparePair');await click('[data-look-choice=atrium]')
  assert.equal(await p.locator('.board').count(),2)
  await click('[data-period="1"]');await click('.alert-switch');await click('[data-row="0"]')
  await wait(480)
@@ -21,6 +21,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await wait(130)
  const issues=await p.evaluate(()=>[...document.querySelectorAll('#studio,.s-wrap,.s-actions,.options button,.s-row,.player,.preview,.sample,.s-order button,.board')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>[el.className,el.textContent.slice(0,14),el.scrollWidth-el.clientWidth]))
  assert.deepEqual(issues,[],String(width))
+ const grid=await p.locator('[data-look-choice]').evaluateAll(buttons=>[
+  new Set(buttons.map(b=>b.offsetLeft)).size,new Set(buttons.map(b=>b.offsetTop)).size
+ ])
+ assert.deepEqual(grid,[5,2],'style grid at '+width)
  }
  await click('#resetPair');assert.equal(await p.locator('.board').count(),1)
  let total=0
@@ -41,8 +45,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  }
  console.log(total,'motion and style previews')
  await click('#resetPair')
- for(const [i,m] of ms.entries()){
- const look=all[i%6]
+ for(const [i,look] of all.entries()){
+ const m=ms[i%ms.length]
  await click('[data-look-choice='+look+']');await click('[data-move='+m+']');await click('#applyPair')
  assert.equal(await attr('body','data-look'),look);assert.equal(await attr('html','data-motion'),m)
  assert.equal(await p.locator('.tile:visible').count(),26)
@@ -54,7 +58,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.locator(".detail").waitFor({state:"detached",timeout:2400});assert.equal(await p.locator(".detail").count(),0)
  await click('#edit-pair');console.log(look,m,'gallery pass')
  }
- await click('[data-move=flip]');await click('#cancelPair');assert.equal(await attr('html','data-motion'),'still')
+ await click('[data-move=flip]');await click('#cancelPair');assert.equal(await attr('html','data-motion'),ms[(all.length-1)%ms.length])
  await click('#edit-pair')
  await p.emulateMedia({reducedMotion:'reduce'})
  await click('[data-move=elastic]');await click('#applyPair');await click('.replay');await wait(80)

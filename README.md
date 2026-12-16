@@ -8,11 +8,32 @@ Download [index.html](index.html) from the repository and open the downloaded fi
 
 1. Choose a style, motion, speed and light or dark theme.
 2. Select **Compare** to pin the first preview while you try a different combination. The time range, alert switch and order rows update together.
-3. Click **Copy prompt** to restyle the current screen. For a different task, open **View prompt**, choose **Restyle UI**, **Build new** or **Motion only**, add an optional brief and copy the result.
-4. Paste the text into your coding agent with the intended project open. The prompt includes concrete design and motion instructions.
+3. Read the live prompt below **Motion** and click **Copy**. To personalize it, open **Edit prompt**, choose **Restyle UI** or **Build new**, and add an optional brief. The gallery offers the same choices under **View prompt**.
+4. Paste the `@tactile-ui` command into your coding agent with the intended project open. The agent needs access to the skill to interpret the preset names. Every prompt requests both light and dark modes. Switching the preview theme only changes what you see.
 5. Select **Gallery** to see the combination on 26 demos. Use the style button in the header to edit it again.
 
-Motion only preserves the current visuals. Still disables decorative motion. System reduced-motion preferences take precedence in the preview.
+Still disables decorative motion. System reduced-motion preferences take precedence in the preview.
+
+## Visual styles
+
+Studio includes ten styles. Luma, Aura and Pop are the three original presets.
+
+**Halo** centers the revenue figure above a soft blue curve. **Premiere** uses red light streaks, numbered rows and an angular line chart. **Groove** uses record artwork, patterned avatars and staggered revenue bars. These treatments follow the selected motion and speed, including Still and reduced motion.
+
+Four presets take inspiration from the supplied references.
+
+| Preset | Visual direction | Reference |
+| --- | --- | --- |
+| Atrium | Pale blue, peach and butter surfaces, light display type and orange actions | [Vertex](https://dribbble.com/shots/27357269-Real-Estate-Website-Design-Vertex) |
+| Float | Cool white surfaces, cyan capsules and layered payment cards | [Payr](https://dribbble.com/shots/27168202-Payr-Rent-Payment-Website) |
+| Orbit | Glass panels, a mint horizon and luminous highlights | [Zypto](https://dribbble.com/shots/26406310-Zypto-Crypto-Landing-page) |
+| Strata | Architectural photos, graphite, square citrus controls and fine rules | [TRESTA](https://dribbble.com/shots/27526370-TRESTA-Luxury-Real-Estate-Website-Design-Website-redesign) |
+
+Earlier links keep their motion, speed and theme. Editorial and Ember open Atrium, Blueprint opens Aura, Grove opens Orbit and Signal opens Strata. Alloy links open Luma and Bloom links open Aura.
+
+The build embeds the [apartment facade](https://images.unsplash.com/photo-1545324418-cc1a3fa10c00) and [poolside house](https://images.unsplash.com/photo-1613490493576-7fde63acd811) from Unsplash. No network connection is needed to view the gallery.
+
+The preview and gallery use the same theme definitions in [src/looks.css](src/looks.css). Luma keeps the original component defaults. The other styles define surface colors, control shapes, data series and feedback colors at each preview board or the gallery root. Update these together when adding a preset. Run the visual checks in [tests/looks.cjs](tests/looks.cjs) with `npm test`.
 
 ## Privacy and sharing
 
@@ -20,7 +41,7 @@ The demo generates prompts in the browser. Project instructions are included in 
 
 ## Development
 
-The editable source is in `src/`. The generated `index.html` at the repository root includes the Inter and Lucide license notices. Rebuild it after editing the source.
+The editable source is in `src/`. The generated `index.html` at the repository root includes the Inter, Manrope, Outfit and Lucide license notices. Rebuild it after editing the source.
 
 ```sh
 npm ci

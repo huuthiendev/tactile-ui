@@ -1,10 +1,9 @@
 #studio #applyPair{background:var(--well);color:var(--fg);padding:0 14px}
-#studio .prompt-copy,.prompt-copy{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:13px;font-weight:580;padding:0 16px;height:41px;background:var(--ink);color:var(--inv);gap:8px}
+.prompt-copy{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:13px;font-weight:580;padding:0 16px;height:41px;background:var(--ink);color:var(--inv);gap:8px}
 .prompt-copy .i,.prompt-view .i,#presetLink .i{width:16px;height:16px}
-#studio .s-actions .prompt-copy:hover,.prompt-copy:hover{background:var(--ink);opacity:.86}
+.prompt-copy:hover{background:var(--ink);opacity:.86}
 #galleryPrompt{font-size:13px;padding:8px}
 #galleryPrompt:hover,#presetLink:hover{color:var(--fg);background:var(--well)}
-#galleryCopy{margin-right:7px}
 #promptWindow{width:min(600px,94vw);max-height:92dvh;border-radius:23px;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--fg)}
 .prompt-body{padding:25px 27px;display:flex;flex-direction:column;gap:12px}
 .prompt-head,.p-bottom,#promptWindow label{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -17,18 +16,18 @@
 #promptWindow label{font-weight:600;margin:6px 0 -5px}
 #promptWindow small{font-weight:440;font-size:12px;color:var(--dim)}
 #promptWindow textarea,#manualLink{resize:vertical;width:100%;padding:12px 14px;font:400 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.015em;border:1px solid var(--line);background:var(--card);border-radius:12px;color:var(--fg);cursor:text}
-#promptWindow #promptOutput{background:var(--well);height:clamp(150px,31vh,324px);font-size:13px;line-height:1.6}
+#promptWindow #promptOutput{background:var(--well);field-sizing:content;min-height:88px;max-height:clamp(150px,31vh,324px);font-size:14px;line-height:1.55}
 #promptWindow #promptNotice{font-size:12px;min-height:18px}
 .p-bottom{margin-top:4px}
 #presetLink{font-size:13px;height:38px;padding:0 8px;color:var(--dim);border-radius:10px}
 #copiedNote{position:fixed;z-index:20;bottom:22px;left:50%;transform:translate(-50%,9px);padding:12px 18px;border-radius:15px;background:var(--ink);color:var(--inv);box-shadow:var(--sh);font-size:13px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .16s;max-width:92vw;text-align:center;width:max-content}
 #copiedNote.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:880px){
- #galleryCopy span,#galleryPrompt span{display:none}
- #galleryCopy,#galleryPrompt{width:36px;height:36px;padding:0;border-radius:10px;margin:0}
+ #galleryPrompt span{display:none}
+ #galleryPrompt{width:36px;height:36px;padding:0;border-radius:10px;margin:0}
 }
 @media(max-width:760px){
- #studio #applyPair,#studio .prompt-copy{font-size:12px;padding:0 10px;height:36px}
+ #studio #applyPair{font-size:12px;padding:0 10px;height:36px}
  .studio-top .s-actions{gap:5px}
  .studio-top .s-actions #resetPair{width:30px;padding:0}
  .studio-top .s-actions button .i{display:none}
@@ -52,7 +51,7 @@
  .s-line.player{flex-wrap:wrap}
 }
 @media(max-width:365px){
- #studio #applyPair,#studio .prompt-copy{padding:0 7px}
+ #studio #applyPair{padding:0 7px}
  #studio .studio-top strong svg,.p-bottom .i{display:none}
  #edit-pair span{max-width:30vw}
  .p-scopes button{font-size:11px}
@@ -69,3 +68,34 @@
  .bar #edit-pair svg{display:block}
  .bar #edit-pair{height:36px;width:36px;border-radius:10px}
 }
+
+.prompt-terminal{background:#202124;color:#f4f4f5;margin-top:18px;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff16;min-width:0}
+.dark .prompt-terminal{background:#121315}
+.terminal-bar,.terminal-bar h3{display:flex;align-items:center}
+.terminal-bar{justify-content:space-between;gap:8px;padding:5px 9px 5px 16px;border-bottom:1px solid #ffffff14}
+.terminal-bar h3{font-size:13px;font-weight:560;gap:8px;margin:0;letter-spacing:-.02em}
+.prompt-terminal .terminal-bar .i{display:block;width:16px;height:16px;background:none;padding:0;stroke-width:1.8}
+.terminal-bar h3 .i{color:#ff825a;stroke-width:2.3}
+#studio #terminalCopy{height:32px;padding:0 10px;border-radius:8px;color:#e0e1e4;font-size:12px}
+#studio #terminalCopy:hover{background:#ffffff16;box-shadow:none;color:white}
+#terminalText{margin:0;padding:12px 16px 15px;max-height:174px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em;color:#e3e4e9}
+#terminalText:after{content:'';display:inline-block;background:#ff825a;width:6px;height:1em;vertical-align:-.14em;margin-left:4px}
+@media(min-width:761px){
+ .workspace{padding-top:19px}
+ .looks{margin-bottom:14px}
+ .looks button>svg:first-child{max-height:clamp(44px,calc(20vh - 123px),65px)}
+ .looks span{padding:6px 0 3px}
+ .moves{row-gap:8px}
+ #studio .moves button{height:55px}
+ .s-line{margin-bottom:10px}
+}
+@media(min-width:761px) and (max-height:840px){
+ .workspace{padding-top:12px}
+ .looks,.moves{row-gap:6px}
+ .looks{margin-bottom:9px}
+ .looks span{padding:4px 0 1px}
+ #studio .moves button{height:49px}
+ .prompt-terminal{margin-top:12px}
+}
+@media(min-width:761px) and (max-width:940px){.comparing .prompt-terminal{grid-column:1/-1;margin-top:6px}}
+@media(max-width:760px){.prompt-terminal{margin-top:12px}#terminalText{font-size:12px;padding:10px 14px 14px}}
