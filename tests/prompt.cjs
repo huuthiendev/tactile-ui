@@ -1,6 +1,7 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const path=require('node:path')
+const {resolvePreset}=require('../skills/tactile-ui/scripts/preset.cjs')
 const {pathToFileURL}=require('node:url')
 const base=process.env.STUDIO_URL||pathToFileURL(path.join(__dirname,'..','index.html')).href
 ;(async()=>{
@@ -50,6 +51,10 @@ const base=process.env.STUDIO_URL||pathToFileURL(path.join(__dirname,'..','index
  }
  return commands
  })
+ for(const [command,style,mode,rate] of coverage){
+  const {look,motion,speed}=resolvePreset(command)
+  assert.deepEqual([look,motion,speed],[style,mode,rate])
+ }
  assert.equal(coverage.length,640);console.log(coverage.length,'preset prompts passed')
  await click('#resetPair')
  await click('#comparePair');await click('[data-look-choice=aura]');await click('[data-move=glide]');await click('[data-pace="0.5"]');await click('#themePair')
@@ -64,6 +69,8 @@ const base=process.env.STUDIO_URL||pathToFileURL(path.join(__dirname,'..','index
  assert(!/orders|sidebar|file:/.test(link))
  assert.equal(link.slice(link.indexOf('#')),'#style=aura&motion=glide&speed=0.5&theme=dark')
  await click('[data-scope=new]');assert.match(await out(),/sidebar intact/)
+ assert.equal(resolvePreset(await out()).intent,'build')
+ assert.equal(resolvePreset(await out()).target,'Polish only the orders page. Keep my sidebar intact.')
  await p.fill('#brief','')
  assert.equal(await out(),'@tactile-ui Build a dashboard with Aura + Glide (0.5×) in light and dark modes.')
  await click('#copyFull')

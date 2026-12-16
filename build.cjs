@@ -23,3 +23,11 @@ let file=source('index.html')
  .replace('SYMBOLS',()=>icons)
 file+='\n<!--\n'+['lucide-static',...fonts.map(name=>'@fontsource-variable/'+name)].map(n=>read('node_modules/'+n+'/LICENSE').replaceAll('--','—')).join('\n')+'\n-->'
 fs.writeFileSync('index.html',file)
+
+// Keep the installable skill self-contained and tied to this exact Studio build.
+const skill='skills/tactile-ui'
+fs.mkdirSync(skill+'/references/demo',{recursive:true})
+fs.writeFileSync(skill+'/assets/studio.html',file)
+for(const name of fs.readdirSync('src').filter(n=>/\.(js|css)$/.test(n))){
+ fs.copyFileSync('src/'+name,skill+'/references/demo/'+name)
+}

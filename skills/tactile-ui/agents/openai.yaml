@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tactile UI"
+  short_description: "Apply Tactile Studio styles and motion to web UIs"
+  default_prompt: "Use $tactile-ui to apply Luma + Cascade (1×) to the current pages in light and dark modes."

@@ -14,6 +14,18 @@ Download [index.html](index.html) from the repository and open the downloaded fi
 
 Still disables decorative motion. System reduced-motion preferences take precedence in the preview.
 
+## Tactile UI skill
+
+[skills/tactile-ui](skills/tactile-ui/SKILL.md) is self-contained. Install the whole folder in your agent's skills directory. Codex can use `$tactile-ui Apply Luma + Cascade (1×) to the current pages in light and dark modes.` The skill also understands Studio's `@tactile-ui` text. Use the native skill picker if your agent treats @ as a file mention.
+
+The helper needs Node.js and no npm dependencies. It prints the light and dark reference URLs. An optional second argument exports the scoped stylesheet, browser module, icons and license notices to a fresh directory.
+
+```sh
+node skills/tactile-ui/scripts/preset.cjs 'Luma + Cascade (1×)'
+```
+
+Run `npm run build` after changing Studio to refresh the packaged demo and source references. Edit the original files under `src/`. Refresh any separate installed copy after rebuilding. Run `npm test` to check the demo, commands, component styles and animations.
+
 ## Visual styles
 
 Studio includes ten styles. Luma, Aura and Pop are the three original presets.
