@@ -26,6 +26,12 @@ node skills/tactile-ui/scripts/preset.cjs 'Luma + Cascade (1×)'
 
 Run `npm run build` after changing Studio to refresh the packaged demo and source references. Edit the original files under `src/`. Refresh any separate installed copy after rebuilding. Run `npm test` to check the demo, commands, component styles and animations.
 
+## Dashboard example
+
+Download [Forma](examples/Forma.html) and open it locally to try Luma with Cascade at 1×. Use Replay to watch the charts and order rows animate. The dashboard uses sample store data and works offline in both themes.
+
+[Watch Studio and Forma side by side](examples/Studio-vs-Forma.mp4)
+
 ## Visual styles
 
 Studio includes ten styles. Luma, Aura and Pop are the three original presets.
