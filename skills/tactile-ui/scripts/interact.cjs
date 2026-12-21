@@ -1,4 +1,4 @@
-// Only run on disposable, offline previews. Never guess an action from its position.
+// Only run on isolated local test pages. Never guess an action from its position.
 const discover=require('./discover.cjs')
 const {styles,interactions}=require('../references/presets.json')
 

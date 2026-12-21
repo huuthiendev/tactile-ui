@@ -117,7 +117,7 @@ async function handle(input){
    if(issues.length)previous[name]=issues
   }
   save({base:files,seen:files,previous})
-  return context(event,prefix+'For UI work read '+path.join(dir,guide)+' including project decisions. Preserve the existing stack, reuse shared controls, apply both themes and reduced motion. '+(design.style?'Use '+design.style.type+' and the saved motion. ':'')+'Before finishing, build and check the affected screen. Run the browser audit on the build. Discovery is automatic. Selector overrides are optional. Browser audit instructions: '+path.resolve(__dirname,'../references/audit.md')+'. Skip this for non-UI tasks.')
+  return context(event,prefix+'For UI work read '+path.join(dir,guide)+' including project decisions. Preserve the existing stack, reuse shared controls, apply both themes and reduced motion. '+(design.style?'Use '+design.style.type+' and the saved motion. ':'')+'Verify the affected running route with audit.cjs --url first. Use a current HTML build only when the server is unavailable. Discovery is automatic. Selector overrides are optional. Browser audit instructions: '+path.resolve(__dirname,'../references/audit.md')+'. Skip this for non-UI tasks.')
  }
  if(!fs.existsSync(statePath))return
  const state=JSON.parse(fs.readFileSync(statePath,'utf8'))
@@ -146,7 +146,7 @@ async function handle(input){
  if(event==='PostToolUse'){
   save({...state,seen:files})
   if(!messages.length&&!relevant)return
-  return context(event,prefix+(messages.length?'Review possible drift. '+messages.join('\n'):'UI edit detected. Check the saved design and build the preview before delivery.'))
+  return context(event,prefix+(messages.length?'Review possible drift. '+messages.join('\n'):'UI edit detected. Check the saved design and verify the running route before delivery.'))
  }
  if(!relevant&&!messages.length)return
  if(!design.style)return {systemMessage:prefix+'Custom project guide detected. Verify manually.'}
@@ -163,7 +163,7 @@ async function handle(input){
  const feedback=prefix+summary+messages.join('\n')
  if((findings.length||result.stale||result.failures?.length)&&!input.stop_hook_active&&!state.continued){
   save({...state,continued:true,seen:files})
-  return {decision:'block',reason:feedback+'\nReview only this task’s edits against TACTITLE.md. Respect intentional exceptions. Fix confirmed drift in scope, rebuild and rerun the audit. Report unverified items. Do not change unrelated UI.'}
+  return {decision:'block',reason:feedback+'\nReview only this task’s edits against TACTITLE.md. Respect intentional exceptions. Fix confirmed drift in scope, rerun the audit. Report unverified items. Do not change unrelated UI.'}
  }
  return {systemMessage:feedback}
 }

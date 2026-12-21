@@ -10,7 +10,7 @@ description: Apply a Tactile Studio selection or audit a rendered UI against its
 For a standalone `@tactile-ui audit` or `$tactile-ui audit`, follow this workflow before any setup or editing instructions. Audit is read-only. This also applies when an older guide or hook suggests automatic repairs.
 
 1. Read the nearest TACTITLE.md, project decisions and scope. If the guide is missing, report the missing baseline and stop. Never generate or restore files, install packages, change settings or update mappings during review.
-2. Follow [browser verification](references/audit.md) using a current preview or build in a disposable copy. Keep the original project unchanged. Report blocked checks and skipped states separately from confirmed differences.
+2. Follow [browser verification](references/audit.md) on the actual route first, using a disposable copy for any setup. Keep the original project unchanged. Report blocked checks and skipped states separately from confirmed differences.
 3. Group confirmed differences by component. Show expected versus observed values, affected themes or states and the proposed correction. Exclude approved exceptions. If there are no confirmed differences, summarize coverage and stop without asking for approval.
 4. If differences remain, show the report first, then ask “May I fix these findings? You can approve all or select individual items.” Stop and wait for explicit approval. Silence, a declined request or an audit failure never authorizes edits.
 5. After approval, recheck the findings, change only the approved items and rerun the same checks. Report resolved, remaining and skipped items. Get separate approval for new findings or wider shared changes.
@@ -23,11 +23,21 @@ Read applicable project instructions and the nearest TACTITLE.md. Check scope, e
 - **Initial setup or explicit preset change** — Follow the setup below. A local exception belongs in project decisions. Keep the broader preset intact.
 - **One-off preview** — Respect requests for temporary work. Keep any temporary guide outside the project.
 
+## Verify the actual route first
+
+For audits and after every UI change, identify the affected route from the task, router and project instructions. Reuse the known local app URL or start the documented development server using safe test data. Read its actual port. Never guess ports or scan for servers. Run from the skill directory for each affected route:
+
+```sh
+node scripts/audit.cjs /absolute/path/to/app --url 'http://localhost:5173/dashboard'
+```
+
+Replace the example with the real local URL. Check the reported source, interactions, animation results, themes and skips. Verify mobile interactions directly. Present the working app link after implementation. No duplicate demo. Only use current built HTML when the app cannot run or is static. For that fallback omit --url and report why, what was checked and which live behavior remains unverified. Never substitute a passing build for a broken route, authentication barrier or failed test.
+
 ## Automatic Codex checks
 
 When the optional hooks supply a guide, follow it for UI work even when the prompt only names a feature. Respect project exceptions and leave non-UI tasks alone. Hook installation and trust are user setup steps. Never register hooks just because a project contains a guide.
 
-Treat edit feedback as possible drift. Rebuild through the project's normal workflow after the final UI change. Run `node scripts/audit.cjs /absolute/path/to/app` from the skill directory. Let the browser discover components first. Check [audit coverage](references/audit.md) and verify unmapped states directly. The completion hook checks local builds only and may request one more pass. Report skipped checks and confirmed exceptions.
+Treat edit feedback as possible drift. Verify the running application first. Let the browser discover components first. Check [audit coverage](references/audit.md) and verify unmapped states directly. The completion hook checks local builds only and may request one more pass. Report skipped checks and confirmed exceptions.
 
 ## Discover the app before editing
 
@@ -57,4 +67,4 @@ Use the guide as the design specification. Compose the application's own control
 
 Map every changed role to the existing theme and shared controls. Use semantic variables for both modes, including chart series, interaction states and portaled content. Apply fonts with real weights. Use shared motion settings and cancel active effects for reduced motion. Preserve the stack, state, routes and data. Keep app implementation in the app.
 
-For implementation work within the approved scope, follow [the browser audit](references/audit.md) before delivery. Run it against a real build, repair mismatches within scope and rerun. Use optional selector overrides for ambiguous roles only. Inspect the reported interactions, failures and skips. Check relevant skipped states directly. Report measured coverage, exceptions and unverified states. Never weaken a check to make the result pass.
+For implementation work within the approved scope, follow [the browser audit](references/audit.md) before delivery. Run it against the affected app route, repair mismatches within scope and rerun. Use optional selector overrides for ambiguous roles only. Inspect the reported interactions, failures and skips. Check relevant skipped states directly. Report measured coverage, exceptions and unverified states. Never weaken a check to make the result pass.

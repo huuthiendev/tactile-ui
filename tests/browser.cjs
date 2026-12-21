@@ -65,14 +65,14 @@ function turn(){
 function showToast(){notice.hidden=false;play(notice,{opacity:[0,1],transform:['translateY(14px)','none']},346.5)}
 function openDialog(){demo.showModal();play(demo,{opacity:[0,1],transform:['translateY(14px) scale(.9)','none']},367.5)}
 </script>`
-function cli(source,exit){
+function cli(source,exit,...args){
  fs.writeFileSync(app,source)
  const snapshot=()=>fs.readdirSync(dir,{recursive:true}).sort().map(name=>{
   const file=path.join(dir,name)
   return [name,fs.statSync(file).isFile()?fs.readFileSync(file):null]
  })
  const before=snapshot()
- return new Promise((resolve,reject)=>execFile(process.execPath,[path.join(skill,'scripts/audit.cjs'),dir],{cwd:path.dirname(skill),env:{...process.env,CODEX_HOME:dir,NODE_PATH:path.join(__dirname,'../node_modules')}},(err,out,stderr)=>{
+ return new Promise((resolve,reject)=>execFile(process.execPath,[path.join(skill,'scripts/audit.cjs'),dir,...args],{cwd:path.dirname(skill),env:{...process.env,CODEX_HOME:dir,NODE_PATH:path.join(__dirname,'../node_modules')}},(err,out,stderr)=>{
   try{
    assert.deepEqual(snapshot(),before,'Audit changed the project')
    const reports=JSON.parse(out)
@@ -100,6 +100,36 @@ function cli(source,exit){
    assert.deepEqual(r.interactions,['primary','check','menu','row','tab','page','toast','dialog'])
    assert(r.skipped.some(s=>s.includes('excluded')))
   }
+  // Live route must win over a stale build, even when the live app fails.
+  let served=html,writes=0
+  const server=require('node:http').createServer((req,res)=>{
+   if(req.method!=='GET')writes++
+   if(req.url!=='/dashboard'){res.writeHead(404);return res.end()}
+   res.setHeader('Content-Type','text/html')
+   res.end(served)
+  })
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  const url='http://127.0.0.1:'+server.address().port+'/dashboard'
+  const {run}=require(path.join(skill,'scripts/audit.cjs'))
+  try{
+   const live=await cli('<p>stale</p>',0,'--url',url)
+   assert.equal(live.length,4)
+   for(const [i,r] of live.entries()){
+    assert.equal(r.source,'live')
+    assert.equal(r.route,url)
+    assert.deepEqual(r.interactions,clean[i].interactions)
+    assert.equal(r.checks,clean[i].checks)
+   }
+   served=html.replace('},189)','},310)').replace('</script>',"fetch('/write',{method:'POST'}).catch(()=>{})</script>")
+   const drift=await cli(html,1,'--url',url)
+   assert(drift.some(r=>r.errors.some(e=>e.role==='menu'&&e.property==='duration')))
+   assert(drift.some(r=>r.blocked.includes('POST fetch')))
+   assert.equal(writes,0)
+   await assert.rejects(run(dir,{url:url+'/missing'}),/HTTP 404/)
+  }finally{server.close()}
+  const offline=await cli('<div class="plot" style="height:161px"></div>',0,'--url',url)
+  assert(offline.every(r=>r.source==='html'&&r.fallback.includes('refused')))
+  console.log('Live route, motion drift, blocked writes, HTTP failures and HTML fallback passed')
   const changed=await cli(html.replace('>Preview</button>',' onpointerdown="unsafe()">Export CSV</button>').replace('},189)','},310)').replace('if(allow())el.animate','if(true)el.animate')
    .replace("cell.textContent='Order C'","cell.textContent='Order C';document.body.style.width='1800px';setTimeout(()=>document.body.style.width='',100)")
    .replace('</style>','.primary:hover{color:purple!important} input:checked{background:lime!important}</style>'),1)

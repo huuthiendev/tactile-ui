@@ -147,6 +147,21 @@ async function entry(page,selector,speed,reduced){
  return {checks,errors}
 }
 async function run(dir,config={},local){
+ if(!local&&config.url){
+  const {livePreview,localPreview}=require('./preview.cjs')
+  const runtime=path.join(process.env.CODEX_HOME||path.join(require('node:os').homedir(),'.codex'),'tactile-ui-runtime')
+  const live=livePreview(config.url,runtime,dir)
+  try{return await run(dir,config,live)}
+  catch(error){
+   if(live.httpError)throw Error('Live route returned HTTP '+live.httpError)
+   if(!live.unavailable||live.connected)throw error
+  }
+  const fallback=localPreview(dir,{...config,url:null},0,runtime,true)
+  if(fallback.skip)throw Error('Live connection refused. '+fallback.skip)
+  const results=await run(dir,config,fallback)
+  for(const report of results)report.fallback='Live connection refused. Only the HTML build was tested.'
+  return results
+ }
  const {chromium}=local||require(require.resolve('playwright',{paths:[dir,process.cwd(),__dirname]}))
  const url=local?.url||config.url||pathToFileURL(path.resolve(dir,config.file||'dist/index.html')).href
  const source=new URL(url)
@@ -167,7 +182,14 @@ async function run(dir,config={},local){
    const errors=[]
    page.on('pageerror',e=>errors.push({issue:e.message}))
    async function load(){
-    await page.goto(url,{timeout:8000})
+    const response=await page.goto(url,{timeout:12000,waitUntil:'domcontentloaded'})
+    if(local?.live){
+     if(!response?.ok())throw Error('Live route returned HTTP '+response?.status())
+     if(config.ready)await page.waitForSelector(config.ready,{timeout:8000})
+     else await page.waitForLoadState('load',{timeout:8000})
+     await page.waitForTimeout(200)
+     if(page.url()!==url)throw Error('Live route changed before discovery')
+    }
     await page.mouse.move(0,0)
     if(config[theme])await page.click(config[theme])
     await page.evaluate(()=>new Promise(requestAnimationFrame))
@@ -243,17 +265,30 @@ async function run(dir,config={},local){
    reports.find(r=>r.theme===theme).errors.push(...errors)
    await page.close()
   }
+  for(const report of reports){
+   report.source=local?.live?'live':'html'
+   if(local?.live){
+    report.route=source.origin+source.pathname
+    report.blocked=[...local.blocked]
+    if(report.blocked.length)report.errors.push({role:'network',issue:'Blocked requests. Review coverage before accepting results.'})
+   }
+  }
   return reports
  }finally{await browser.close()}
 }
 module.exports={audit,run,selection,entry}
 if(require.main===module){
- const [target,file]=process.argv.slice(2)
- if(!target)throw Error('Usage: node scripts/audit.cjs app-directory [mapping.json]')
+ const [target,...args]=process.argv.slice(2)
+ const index=args.indexOf('--url')
+ if(index>=0&&!args[index+1])throw Error('Expected a local URL after --url')
+ const url=index>=0?args.splice(index,2)[1]:process.env.TACTILE_AUDIT_URL
+ const [file]=args
+ if(!target)throw Error('Usage: node scripts/audit.cjs app-directory [mapping.json] [--url http://localhost:PORT/route]')
  const dir=fs.realpathSync(target)
  const {findMapping,localPreview}=require('./preview.cjs')
  const config=file?JSON.parse(fs.readFileSync(file,'utf8')):findMapping(dir)||{}
  const runtime=path.join(process.env.CODEX_HOME||path.join(require('node:os').homedir(),'.codex'),'tactile-ui-runtime')
+ if(url)config.url=url
  const local=config.url?null:localPreview(dir,config,0,runtime,true)
  if(local?.skip)throw Error(local.skip)
  run(dir,config,local).then(reports=>{

@@ -50,6 +50,12 @@ function localPreview(dir,config,latest,runtime,manual=false){
 }
 async function preview(dir,latest,runtime){
  const config=findMapping(dir)||{}
+ const manifest=path.join(dir,'package.json')
+ const info=fs.lstatSync(manifest,{throwIfNoEntry:false})
+ if(!config.url&&info?.isFile()&&info.size<1048576){
+  const scripts=JSON.parse(fs.readFileSync(manifest,'utf8')).scripts
+  if(scripts?.dev||scripts?.start||scripts?.serve)return {skip:'Use the running app route with --url. Hooks never contact a server.'}
+ }
  const local=localPreview(dir,config,latest,runtime)
  if(local.skip)return local
  const reports=await require('./audit.cjs').run(dir,config,local)
@@ -60,4 +66,41 @@ async function preview(dir,latest,runtime){
  }))
  return {actions:[...new Set(reports.flatMap(r=>r.interactions||[]))],checks:reports.reduce((n,r)=>n+r.checks,0),failures:[...new Set(failures)],skipped:[...new Set(reports.flatMap(r=>r.skipped))]}
 }
-module.exports={preview,findMapping,localPreview}
+// A fresh browser per audit, restricted to the selected development origin.
+function livePreview(url,runtime,dir){
+ const target=new URL(url)
+ if(!['http:','https:'].includes(target.protocol)||!['localhost','127.0.0.1','[::1]'].includes(target.hostname)||target.username||target.password)
+  throw Error('Use a local preview URL without credentials')
+ const pw=path.join(runtime,'node_modules/playwright')
+ const {chromium}=require(fs.existsSync(pw)?pw:require.resolve('playwright',{paths:[dir,__dirname,process.cwd()]}))
+ const blocked=new Set()
+ const live={url:target.href,chromium,blocked,live:true}
+ live.isolate=async context=>{
+  await context.routeWebSocket(/.*/,socket=>socket.close())
+  await context.route('**/*',async route=>{
+   const req=route.request(),src=new URL(req.url())
+   if(src.origin!==target.origin||!['GET','HEAD'].includes(req.method())||
+      (req.isNavigationRequest()&&(src.pathname!==target.pathname||src.search!==target.search))){
+    blocked.add(req.method()+' '+req.resourceType())
+    return route.abort()
+   }
+   try{
+    const response=await route.fetch({maxRedirects:0,timeout:8000})
+    if(response.status()>=300&&response.status()<400&&response.status()!==304){
+     blocked.add('redirect')
+     return route.abort()
+    }
+    if(req.isNavigationRequest()){
+     live.connected=true
+     if(!response.ok())live.httpError=response.status()
+    }
+    return await route.fulfill({response})
+   }catch(err){
+    if(!live.connected&&req.isNavigationRequest()&&/ECONNREFUSED|ERR_CONNECTION_REFUSED/.test(err.message))live.unavailable=true
+    return route.abort().catch(()=>{})
+   }
+  })
+ }
+ return live
+}
+module.exports={preview,findMapping,localPreview,livePreview}

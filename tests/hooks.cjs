@@ -91,6 +91,12 @@ try{
   assert.match(fire('Stop').systemMessage,expected)
  }
  fs.unlinkSync(map)
+ const manifest=path.join(src,'package.json')
+ fs.writeFileSync(manifest,JSON.stringify({scripts:{dev:'example'}}))
+ fire('UserPromptSubmit')
+ fs.appendFileSync(css,'\n/* live route */')
+ assert.match(fire('Stop').systemMessage,/running app route/)
+ fs.unlinkSync(manifest)
  fire('UserPromptSubmit')
  fs.appendFileSync(css,'\n/* changed tabs */')
  const tabs=handler=>fs.writeFileSync(path.join(dist,'index.html'),
