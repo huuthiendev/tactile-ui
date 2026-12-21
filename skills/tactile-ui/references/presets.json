@@ -1,0 +1,1880 @@
+{
+  "styles": {
+    "luma": {
+      "label": "Luma",
+      "direction": "Quiet neutrals, soft corners and subtle depth.",
+      "light": {
+        "bg": "#f5f5f3",
+        "card": "#fff",
+        "fg": "#191919",
+        "dim": "#6a6a70",
+        "quiet": "#86868b",
+        "line": "#00000014",
+        "well": "#f3f3f2",
+        "raised": "#fff",
+        "ink": "#19191a",
+        "inv": "white",
+        "sh": "0 1px 3px #0001,0 5px 10px #00000006",
+        "t": "1",
+        "control-width": "294px",
+        "tile-height": "352px",
+        "press": ".98"
+      },
+      "dark": {
+        "bg": "#121213",
+        "card": "#202023",
+        "fg": "#fafafa",
+        "ink": "#f6f6f7",
+        "inv": "#191919",
+        "well": "#303034",
+        "dim": "#b4b4bb",
+        "quiet": "#a0a0a7",
+        "line": "#ffffff18",
+        "raised": "#48484d",
+        "sh": "0 1px 5px #0003"
+      },
+      "type": "Inter",
+      "metrics": {
+        "Card heading": [
+          "15px",
+          "560",
+          "-0.375px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "640",
+          "-1.4px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "640",
+          "-1px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "9px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "0px"
+        ],
+        "Primary action": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "11px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "11px"
+        ],
+        "Search": [
+          "13px",
+          "400",
+          "-0.42px",
+          "38px",
+          "11px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "6px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "10px"
+        ],
+        "Body cell": [
+          "13px",
+          "400",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "670",
+          "-0.234px",
+          "31px",
+          "50%"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "30px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "9px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "15px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "16px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "18px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "32px"
+        ]
+      }
+    },
+    "aura": {
+      "label": "Aura",
+      "direction": "Frosted layers, violet light and soft, floating controls.",
+      "light": {
+        "bg": "#e9eaff",
+        "card": "#fcfbff",
+        "well": "#efedfc",
+        "raised": "#fff",
+        "fg": "#241e48",
+        "dim": "#655f84",
+        "line": "#5741a01d",
+        "ink": "#6340de",
+        "inv": "white",
+        "accent": "#7150ee",
+        "series2": "#31b6cf",
+        "series3": "#f088c3",
+        "series4": "#9e95fa",
+        "r": "28px",
+        "control": "24px",
+        "small": "9px",
+        "tile-icon": "20px",
+        "avatar": "50%",
+        "surface": "inset 0 0 0 1px #fffffff2,0 2px 5px #38288706,0 12px 30px -10px #50389129",
+        "positive": "#087765",
+        "warning": "#975507",
+        "error": "#bb3167",
+        "info": "#6442d8",
+        "art": "#7054f6",
+        "deep": "#28214f",
+        "warm": "#ffab68",
+        "rose": "#d93998",
+        "sky": "radial-gradient(ellipse at 0 28%,#acf1ffad,transparent 54%),radial-gradient(ellipse at 100% 2%,#f6bfeaab,transparent 50%),radial-gradient(ellipse at 75% 100%,#b0a4ffaf,transparent 59%)"
+      },
+      "dark": {
+        "bg": "#121027",
+        "card": "#22203d",
+        "well": "#343053",
+        "raised": "#4b4472",
+        "fg": "#faf8ff",
+        "dim": "#c0bade",
+        "line": "#e5ddff26",
+        "ink": "#b9a3ff",
+        "inv": "#201044",
+        "accent": "#b49bff",
+        "series2": "#5adce9",
+        "series3": "#ff92ce",
+        "series4": "#727dff",
+        "positive": "#70e6c8",
+        "warning": "#ffcb81",
+        "error": "#ff8eb9",
+        "info": "#bcacff",
+        "sky": "radial-gradient(ellipse at 0 28%,#10658069,transparent 54%),radial-gradient(ellipse at 100% 2%,#88267561,transparent 55%),radial-gradient(ellipse at 75% 100%,#5330c378,transparent 65%)",
+        "surface": "inset 0 0 0 1px #e9e3ff20,0 10px 32px -10px #0c081c55"
+      },
+      "type": "Inter",
+      "metrics": {
+        "Card heading": [
+          "15px",
+          "660",
+          "-0.525px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "660",
+          "-1.05px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "640",
+          "-1px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "24px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "12px"
+        ],
+        "Primary action": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "24px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "24px"
+        ],
+        "Search": [
+          "13px",
+          "400",
+          "-0.42px",
+          "38px",
+          "24px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "9px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "12px"
+        ],
+        "Body cell": [
+          "13px",
+          "400",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "50%"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "24px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "12px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "20px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "20px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "20px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "28px"
+        ]
+      }
+    },
+    "pop": {
+      "label": "Pop",
+      "direction": "Chunky outlines, hard shadows and vivid candy colors.",
+      "light": {
+        "bg": "#f7b9e8",
+        "card": "#fff8e5",
+        "line": "#18093034",
+        "fg": "#241831",
+        "dim": "#604267",
+        "well": "#ffe595",
+        "raised": "#fff9e9",
+        "accent": "#922acc",
+        "ink": "#271734",
+        "inv": "#fff",
+        "series2": "#fa509b",
+        "series3": "#ffb514",
+        "series4": "#1bc2ac",
+        "r": "16px",
+        "control": "9px",
+        "small": "5px",
+        "tile-icon": "12px",
+        "avatar": "9px",
+        "surface": "inset 0 0 0 2px var(--fg),4px 4px 0 var(--fg)",
+        "positive": "#08694d",
+        "warning": "#954000",
+        "error": "#c22253",
+        "info": "#792aba",
+        "art": "#9128d1",
+        "deep": "#271734",
+        "warm": "#ffbd00",
+        "rose": "#fb297b"
+      },
+      "dark": {
+        "bg": "#2b1936",
+        "card": "#41254f",
+        "line": "#ffe6aa45",
+        "fg": "#fff0c6",
+        "dim": "#dfbfec",
+        "well": "#5c3770",
+        "raised": "#784e8b",
+        "accent": "#ff9bd2",
+        "ink": "#ffec7f",
+        "inv": "#261632",
+        "series2": "#5cdded",
+        "series3": "#ffe33d",
+        "series4": "#a789ff",
+        "positive": "#60f2bf",
+        "warning": "#ffdb71",
+        "error": "#ff95aa",
+        "info": "#bcafff"
+      },
+      "type": "Inter",
+      "metrics": {
+        "Card heading": [
+          "15px",
+          "830",
+          "-0.75px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "830",
+          "-1.5px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "830",
+          "-1.2px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "9px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "9px"
+        ],
+        "Primary action": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "9px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "9px"
+        ],
+        "Search": [
+          "13px",
+          "400",
+          "-0.42px",
+          "38px",
+          "9px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "5px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "9px"
+        ],
+        "Body cell": [
+          "13px",
+          "400",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "9px"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "9px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "9px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "12px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "12px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "12px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "16px"
+        ]
+      }
+    },
+    "atrium": {
+      "label": "Atrium",
+      "direction": "Open space, pastel panels and sharp orange accents.",
+      "light": {
+        "bg": "#eef3fb",
+        "card": "#fff",
+        "well": "#f0f3f7",
+        "raised": "#fff",
+        "fg": "#211b17",
+        "dim": "#60646c",
+        "line": "#2e261c1c",
+        "ink": "#201b18",
+        "inv": "#fff",
+        "accent": "#eb5405",
+        "series2": "#6792cf",
+        "series3": "#faca56",
+        "series4": "#382621",
+        "r": "18px",
+        "control": "28px",
+        "small": "6px",
+        "tile-icon": "14px",
+        "avatar": "9px",
+        "surface": "0 0 0 1px #192a4209",
+        "positive": "#176341",
+        "warning": "#924509",
+        "error": "#b82b27",
+        "info": "#2d629c",
+        "art": "#d14500",
+        "deep": "#1c1918",
+        "warm": "#ffb944",
+        "rose": "#e34827",
+        "sky": "#dce9ff",
+        "peach": "#ffecdf",
+        "lemon": "#fff6cd",
+        "brand": "#ff610b"
+      },
+      "dark": {
+        "bg": "#16181d",
+        "card": "#21242b",
+        "well": "#30343b",
+        "raised": "#444952",
+        "fg": "#fcfaff",
+        "dim": "#bfc3ca",
+        "line": "#bbc7dd32",
+        "ink": "#f5f1ea",
+        "inv": "#171718",
+        "accent": "#ff823d",
+        "series2": "#9bbdfd",
+        "series3": "#f8d580",
+        "series4": "#c09a90",
+        "positive": "#86d8a6",
+        "warning": "#ffbb72",
+        "error": "#ff857d",
+        "info": "#9cc5fd",
+        "sky": "#22344d",
+        "peach": "#3f2b23",
+        "lemon": "#37311e"
+      },
+      "type": "Manrope",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "510",
+          "-0.72px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "420",
+          "-1.89px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "420",
+          "-1.512px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "28px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "12px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "28px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "28px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "28px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "6px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "12px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "9px"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "28px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "12px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "14px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "14px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "14px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "18px"
+        ]
+      }
+    },
+    "float": {
+      "label": "Float",
+      "direction": "Ice blue, airy shadows and rounded typography.",
+      "light": {
+        "bg": "#eef3f7",
+        "card": "#fff",
+        "well": "#edf2f6",
+        "raised": "#fff",
+        "fg": "#101721",
+        "dim": "#5a6779",
+        "line": "#1f335518",
+        "ink": "#32c8ee",
+        "inv": "#022738",
+        "accent": "#008dbb",
+        "series2": "#203453",
+        "series3": "#86daef",
+        "series4": "#8ca3bc",
+        "r": "24px",
+        "control": "26px",
+        "small": "8px",
+        "tile-icon": "17px",
+        "avatar": "50%",
+        "surface": "0 1px 2px #0e2f4910,0 5px 12px -5px #2242621a,0 15px 35px -16px #184b7224",
+        "positive": "#127541",
+        "warning": "#90540b",
+        "error": "#bc2f49",
+        "info": "#0076a0",
+        "art": "#097da9",
+        "deep": "#101b30",
+        "warm": "#ffb450",
+        "rose": "#ee5d6c",
+        "ice": "#d2f7ff"
+      },
+      "dark": {
+        "bg": "#0f1620",
+        "card": "#1a2533",
+        "well": "#263344",
+        "raised": "#3d4f65",
+        "fg": "#f5faff",
+        "dim": "#bbc9db",
+        "line": "#b0d9ff24",
+        "ink": "#50d9fa",
+        "inv": "#031f30",
+        "accent": "#42d5fc",
+        "series2": "#d3e9ff",
+        "series3": "#179ab9",
+        "series4": "#7b91b5",
+        "positive": "#77e8ac",
+        "warning": "#ffcc88",
+        "error": "#ff928a",
+        "info": "#74ddfc",
+        "ice": "#10394e",
+        "surface": "inset 0 1px #ffffff0e,0 2px 5px #060c1340,0 12px 24px -8px #0003"
+      },
+      "type": "Outfit",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "520",
+          "-0.48px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "590",
+          "-1.41px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "590",
+          "-1.128px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "26px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "12px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "26px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "26px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "26px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "8px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "12px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "50%"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "26px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "12px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "17px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "17px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "17px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "24px"
+        ]
+      }
+    },
+    "orbit": {
+      "label": "Orbit",
+      "direction": "Mint light, glass surfaces and a midnight horizon.",
+      "light": {
+        "bg": "#e0f5e9",
+        "card": "#fafffc",
+        "well": "#e3f4ed",
+        "raised": "#fff",
+        "fg": "#0a201a",
+        "dim": "#485f56",
+        "line": "#06372520",
+        "ink": "#54f5a1",
+        "inv": "#062b1c",
+        "accent": "#008657",
+        "series2": "#173c2e",
+        "series3": "#ef9425",
+        "series4": "#5ad6a5",
+        "r": "21px",
+        "control": "23px",
+        "small": "7px",
+        "tile-icon": "15px",
+        "avatar": "50%",
+        "surface": "inset 0 0 0 1px #ffffffaa,0 6px 20px -8px #1538291a",
+        "positive": "#006745",
+        "warning": "#95510c",
+        "error": "#bf3446",
+        "info": "#057368",
+        "art": "#006747",
+        "deep": "#070f0d",
+        "warm": "#feb441",
+        "rose": "#f66741",
+        "panel": "linear-gradient(145deg,#ffffffc9,#f4fffbbb)"
+      },
+      "dark": {
+        "bg": "#070c0b",
+        "card": "#111b18",
+        "well": "#1c2c26",
+        "raised": "#30453d",
+        "fg": "#f2faf7",
+        "dim": "#a5b9b0",
+        "line": "#d8ffed20",
+        "ink": "#5bf6a5",
+        "inv": "#032816",
+        "accent": "#53f8ac",
+        "series2": "#96bcb0",
+        "series3": "#ffa331",
+        "series4": "#1bac76",
+        "positive": "#60efa8",
+        "warning": "#ffb858",
+        "error": "#ff887b",
+        "info": "#69ebd7",
+        "panel": "linear-gradient(128deg,#ffffff08,transparent 55%),linear-gradient(25deg,#111715eb,#11241ccc)",
+        "surface": "inset 0 0 0 1px #baffdb1e,inset 0 1px 1px #e2ffea12,0 10px 24px -10px #0004"
+      },
+      "type": "Manrope",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "490",
+          "-0.4px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "480",
+          "-1.59px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "480",
+          "-1.272px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "23px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "12px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "23px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "23px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "23px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "7px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "12px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "50%"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "23px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "12px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "15px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "15px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "15px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "21px"
+        ]
+      }
+    },
+    "strata": {
+      "label": "Strata",
+      "direction": "Architectural photography, graphite and citrus.",
+      "light": {
+        "bg": "#eeefeb",
+        "card": "#fff",
+        "well": "#f0f1ec",
+        "raised": "#fff",
+        "fg": "#131412",
+        "dim": "#5b5e57",
+        "line": "#16171426",
+        "ink": "#e5fb71",
+        "inv": "#161713",
+        "accent": "#596d0e",
+        "series2": "#181915",
+        "series3": "#cadf54",
+        "series4": "#799eb9",
+        "r": "2px",
+        "control": "2px",
+        "small": "2px",
+        "tile-icon": "3px",
+        "avatar": "50%",
+        "surface": "0 0 0 1px var(--line)",
+        "positive": "#456311",
+        "warning": "#915209",
+        "error": "#b23a22",
+        "info": "#306592",
+        "art": "#3f511c",
+        "deep": "#171816",
+        "warm": "#edff83",
+        "rose": "#e05d32"
+      },
+      "dark": {
+        "bg": "#111210",
+        "card": "#191a18",
+        "well": "#282927",
+        "raised": "#393b37",
+        "fg": "#f9f9f7",
+        "dim": "#bcbdb7",
+        "line": "#eceee42e",
+        "ink": "#e9fc7e",
+        "inv": "#121310",
+        "accent": "#e5fc76",
+        "series2": "#f8f8ed",
+        "series3": "#80953c",
+        "series4": "#8cb7d7",
+        "positive": "#d7f679",
+        "warning": "#ffcb80",
+        "error": "#ff9572",
+        "info": "#95c5e8"
+      },
+      "type": "Outfit",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "520",
+          "-0.56px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "500",
+          "-1.35px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "500",
+          "-1.08px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "2px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "2px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "2px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "2px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "2px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "2px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "2px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "50%"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "2px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "2px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "3px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "3px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "3px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "2px"
+        ]
+      }
+    },
+    "halo": {
+      "label": "Halo",
+      "direction": "Centered numbers, open space and a soft blue glow.",
+      "light": {
+        "bg": "#f2f3f6",
+        "card": "#fff",
+        "well": "#eef1f6",
+        "raised": "#fff",
+        "fg": "#17181b",
+        "dim": "#60646d",
+        "line": "#1d35531a",
+        "ink": "#006bda",
+        "inv": "white",
+        "accent": "#0071e3",
+        "series2": "#8763ea",
+        "series3": "#62c7e9",
+        "series4": "#ff9962",
+        "r": "24px",
+        "control": "26px",
+        "small": "6px",
+        "tile-icon": "16px",
+        "avatar": "50%",
+        "surface": "0 0 0 1px #1118270a,0 4px 16px -7px #11295717",
+        "positive": "#137547",
+        "warning": "#99580b",
+        "error": "#bb2942",
+        "info": "#0669cc",
+        "art": "#086bca",
+        "deep": "#152444",
+        "warm": "#ffba68",
+        "rose": "#fa5474",
+        "glow": "#c5dcff",
+        "action-shadow": "0 2px 5px -3px #006bda66",
+        "action-hover": "0 4px 10px -4px #006bda66"
+      },
+      "dark": {
+        "bg": "#090a0d",
+        "card": "#191a1f",
+        "well": "#282a32",
+        "raised": "#41434e",
+        "fg": "#fafafa",
+        "dim": "#b2baca",
+        "line": "#dce5ff21",
+        "ink": "#70baff",
+        "inv": "#04192d",
+        "accent": "#61b0ff",
+        "series2": "#af9aff",
+        "series3": "#4fcdd0",
+        "series4": "#ffae75",
+        "positive": "#66dcaa",
+        "warning": "#ffcd81",
+        "error": "#ff8d97",
+        "info": "#73baff",
+        "glow": "#153e75",
+        "surface": "0 0 0 1px #ffffff0d,0 5px 15px #0002"
+      },
+      "type": "Inter",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "560",
+          "-0.64px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "570",
+          "-1.65px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "570",
+          "-1.32px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "26px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "12px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "26px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "26px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "26px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "6px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "12px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "50%"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "26px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "12px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "16px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "16px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "16px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "24px"
+        ]
+      }
+    },
+    "premiere": {
+      "label": "Premiere",
+      "direction": "Cinematic red, bold numbers and sharp chart lines.",
+      "light": {
+        "bg": "#f3f1f1",
+        "card": "#fff",
+        "well": "#f2eeee",
+        "raised": "white",
+        "fg": "#180e12",
+        "dim": "#685a60",
+        "line": "#35131a1c",
+        "ink": "#cd0016",
+        "inv": "white",
+        "accent": "#e00920",
+        "series2": "#88294c",
+        "series3": "#ff8843",
+        "series4": "#4f5162",
+        "r": "10px",
+        "control": "5px",
+        "small": "4px",
+        "tile-icon": "8px",
+        "avatar": "4px",
+        "surface": "0 0 0 1px #35000c0a,0 3px 9px -4px #38091814",
+        "positive": "#107345",
+        "warning": "#974b08",
+        "error": "#b31524",
+        "info": "#465baf",
+        "art": "#c9071e",
+        "deep": "#1b0712",
+        "warm": "#ff892e",
+        "rose": "#fc1739",
+        "beam-strength": ".32",
+        "action-shadow": "0 2px 5px -3px #af00163d",
+        "action-hover": "0 3px 12px -5px #f2002066"
+      },
+      "dark": {
+        "bg": "#060607",
+        "card": "#141415",
+        "well": "#262627",
+        "raised": "#414144",
+        "fg": "#fff",
+        "dim": "#c0babe",
+        "line": "#ffeef21e",
+        "ink": "#dc0017",
+        "accent": "#ff3344",
+        "series2": "#f7a4c6",
+        "series3": "#ffa045",
+        "series4": "#9a9db5",
+        "positive": "#59db92",
+        "warning": "#ffbf74",
+        "error": "#ff8188",
+        "info": "#a0b7ff",
+        "beam-strength": "1",
+        "surface": "0 0 0 1px #ffffff0c"
+      },
+      "type": "Inter",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "750",
+          "-0.64px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "780",
+          "-1.05px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "780",
+          "-0.84px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "5px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "5px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "5px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "5px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "5px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "4px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "5px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "4px"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "5px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "5px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "8px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "8px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "8px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "10px"
+        ]
+      }
+    },
+    "groove": {
+      "label": "Groove",
+      "direction": "Vinyl textures, vibrant covers and rhythmic bars.",
+      "light": {
+        "bg": "#eaf1ec",
+        "card": "#fff",
+        "well": "#e6eee8",
+        "raised": "white",
+        "fg": "#101712",
+        "dim": "#526257",
+        "line": "#09391b1c",
+        "ink": "#1ed760",
+        "inv": "#071d0d",
+        "accent": "#087e3d",
+        "series2": "#8657d0",
+        "series3": "#ff9843",
+        "series4": "#d73870",
+        "r": "17px",
+        "control": "30px",
+        "small": "7px",
+        "tile-icon": "14px",
+        "avatar": "5px",
+        "surface": "0 2px 5px #0a381409,0 10px 22px -12px #0829181c",
+        "positive": "#0a6d3d",
+        "warning": "#965315",
+        "error": "#b2224c",
+        "info": "#7342aa",
+        "art": "#067343",
+        "deep": "#111914",
+        "warm": "#ffab33",
+        "rose": "#ef3983",
+        "forest": "#8feeb2",
+        "action-shadow": "0 2px 6px -4px #00933952",
+        "action-hover": "0 4px 12px -6px #00933970"
+      },
+      "dark": {
+        "bg": "#080908",
+        "card": "#151615",
+        "well": "#282928",
+        "raised": "#404240",
+        "fg": "#fff",
+        "dim": "#bbc9c1",
+        "line": "#e6ffee1e",
+        "accent": "#1de16b",
+        "series2": "#b38bf8",
+        "series3": "#ffa446",
+        "series4": "#fe6895",
+        "positive": "#70ff9d",
+        "warning": "#ffc278",
+        "error": "#ff839e",
+        "info": "#c7a6ff",
+        "forest": "#168553",
+        "surface": "0 0 0 1px #ffffff08"
+      },
+      "type": "Outfit",
+      "metrics": {
+        "Card heading": [
+          "16px",
+          "680",
+          "-0.384px",
+          "auto",
+          "0px"
+        ],
+        "Revenue value": [
+          "30px",
+          "740",
+          "-0.75px",
+          "auto",
+          "0px"
+        ],
+        "Donut value": [
+          "24px",
+          "740",
+          "-0.6px",
+          "auto",
+          "0px"
+        ],
+        "Period button": [
+          "12px",
+          "550",
+          "-0.42px",
+          "29px",
+          "30px"
+        ],
+        "Legend": [
+          "12px",
+          "500",
+          "-0.42px",
+          "33px",
+          "12px"
+        ],
+        "Primary action": [
+          "13px",
+          "650",
+          "-0.42px",
+          "38px",
+          "30px"
+        ],
+        "Filter": [
+          "13px",
+          "550",
+          "-0.42px",
+          "38px",
+          "30px"
+        ],
+        "Search": [
+          "13px",
+          "510",
+          "-0.42px",
+          "38px",
+          "30px"
+        ],
+        "Checkbox": [
+          "12px",
+          "500",
+          "-0.234px",
+          "20px",
+          "7px"
+        ],
+        "Header edge": [
+          "12px",
+          "500",
+          "-0.234px",
+          "37px",
+          "12px"
+        ],
+        "Body cell": [
+          "13px",
+          "510",
+          "-0.234px",
+          "57px",
+          "0px"
+        ],
+        "Avatar": [
+          "11px",
+          "660",
+          "-0.234px",
+          "31px",
+          "5px"
+        ],
+        "Status": [
+          "12px",
+          "520",
+          "-0.234px",
+          "auto",
+          "30px"
+        ],
+        "Page button": [
+          "13px",
+          "550",
+          "-0.42px",
+          "32px",
+          "12px"
+        ],
+        "Menu": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "14px"
+        ],
+        "Alert": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "14px"
+        ],
+        "Toast": [
+          "14px",
+          "540",
+          "-0.42px",
+          "auto",
+          "14px"
+        ],
+        "Dialog": [
+          "14px",
+          "400",
+          "-0.42px",
+          "auto",
+          "17px"
+        ]
+      }
+    }
+  },
+  "modes": {
+    "tactile": {
+      "label": "Tactile",
+      "hint": "Soft spring",
+      "factor": 1,
+      "curve": "cubic-bezier(.2,.8,.2,1.12)"
+    },
+    "snap": {
+      "label": "Snap",
+      "hint": "Quick response",
+      "factor": 0.48,
+      "curve": "cubic-bezier(.12,.94,.24,1)"
+    },
+    "glide": {
+      "label": "Glide",
+      "hint": "Long, smooth ease",
+      "factor": 1.45,
+      "curve": "cubic-bezier(.55,0,.18,1)"
+    },
+    "elastic": {
+      "label": "Elastic",
+      "hint": "Bouncy overshoot",
+      "factor": 1.28,
+      "curve": "linear(0,.3 10%,1.14 34%,.94 58%,1.03 76%,1)"
+    },
+    "cascade": {
+      "label": "Cascade",
+      "hint": "One by one",
+      "factor": 1.05,
+      "curve": "cubic-bezier(.22,.78,.16,1)"
+    },
+    "flip": {
+      "label": "Fold",
+      "hint": "3D reveal",
+      "factor": 1.14,
+      "curve": "cubic-bezier(.27,.7,.16,1)"
+    },
+    "fade": {
+      "label": "Fade",
+      "hint": "Opacity only",
+      "factor": 0.76,
+      "curve": "ease-in-out"
+    },
+    "still": {
+      "label": "Still",
+      "hint": "Instant changes",
+      "factor": 0,
+      "curve": "linear"
+    }
+  },
+  "rates": [
+    0.25,
+    0.5,
+    1,
+    1.5
+  ]
+}

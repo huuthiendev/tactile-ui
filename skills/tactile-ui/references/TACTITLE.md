@@ -6,13 +6,15 @@ Apply this design to every new or changed UI component in scope, including neste
 
 ### Before writing code
 
-1. Read the project decisions and inspect the nearest existing component, theme definitions and motion helpers. Reuse the project's framework, shared primitives and public APIs.
+1. Read the project decisions and inspect the nearest existing component, theme definitions and motion conventions. Reuse the project's framework, shared primitives and public APIs.
 2. Identify the closest pattern for each new component. Compose existing controls first. For a missing pattern, use the same typography, surface hierarchy, spacing, interaction states and motion. Add a reusable variant when the distinction has a semantic purpose.
 3. Resolve any conflict with the requested change before replacing a shared style. A request for one component does not change the project preset.
 
 ### Visual system
 
-Use **{{font}}** with a sans-serif fallback. Start with 14px body text, 15px medium card headings and 12–13px metadata. Use tabular numerals for changing values. Follow the existing type scale and control sizes where the project already implements this preset.
+Use **{{font}}** with a sans-serif fallback. Start with 14px body text, {{heading}} for data card headings and 12–13px metadata. Use tabular numerals for changing values. Follow the existing type scale and control sizes where the project already implements this preset.
+
+Use a 20px grid gap and 25px horizontal inset on data cards. At 980px and below reduce the gap to 16px. At 680px and below stack cards with 16px horizontal insets. Use 8px between a heading icon and its label and 10px between adjacent toolbar controls.
 
 Use the project theme variables in components. The values below initialize shared tokens or help check an existing mapping. Keep per-component overrides in the shared theme.
 
@@ -24,7 +26,24 @@ Use the project theme variables in components. The values below initialize share
 
 Group controls on recessed surfaces. Use raised surfaces for selected segments and floating content. Reserve the primary action color for priority actions. Pair status colors with text or icons. Avoid decorative bottom stripes, unrelated gradients and default library colors.
 
+### Component measurements
+
+Use these desktop values on matching roles, including text inside controls. Load the selected typeface with the listed weights. Inherit it explicitly on inputs, menus, buttons and dialogs. Set text colors on animated containers so switching themes cannot leave intermediate colors behind.
+
+| Role | Font | Weight | Tracking | Height | Corner radius |
+| --- | --- | --- | --- | --- | --- |
+{{dimensions}}
+
+{{details}} {{states}}
+
+Check each visible element against its role in both themes, including text, icons, data marks, borders, fills, shadows and focus rings. Check the selected, hover, pressed, disabled, empty, error and expanded states separately. Preserve accessible contrast. Use the search measurements on the field container and inherit its type on the input. For a five-row table use 16px after the toolbar and 16px before the pager, 10px cell insets, 4px transparent row separation within the measured height and a single continuous surface for an open row. Use 12px horizontal inset on filters and 15px on primary actions. Compare computed values and animation keyframes with the guide in a browser when available. Correct mismatches before delivery.
+
 ### Component rules
+
+- **Dashboard layout** — Center content at 92% up to 1140px. Use a twelve-column grid with eight and four columns for the charts, equal widths below 981px, and one column below 681px. Data cards start at 352px high. Reserve 61px above the content and 22px below, with headings starting at 25px from the left. On phones use 55px above and 18px below.
+- **Chart controls** — Use a segmented period picker with 3px inset, 2px gap and a sliding selection. Avoid native dropdown styling. Draw the plot 161px tall (151px on phones), with 11px secondary axis labels, dashed grid lines, a fading area fill, and a persistent inspection marker. The donut uses a 174px square, a 180-unit viewBox, radius 71, stroke 26, one percentage point between slices and a two-column interactive legend. Keep the selected slice at stroke 33 and dim the others to .3.
+- **Surface hierarchy** — Use canvas, panel, recessed field, raised selection and overlay roles consistently. Give secondary controls and popups a 1px line-colored outline. Use the action and on-action pair for primary controls. Derive hover and status backgrounds from the corresponding foreground at 6% and 10%. Never style controls by sibling position.
+- **Orders** — Place search and status controls in a separate row below the heading with 16px before the table. Use 10px horizontal cell padding, a 4px transparent gap above each row, rounded outside edges only, and no visible row divider. Pair status text with a dot and 4px by 9px padding. Collapse lower priority columns on phones and expose their values in the expanded detail. Keep selection, identity and amount visible.
 
 - **Buttons and fields** — Align adjacent controls, icons and labels. Use a 38px toolbar control as the baseline. Keep hover, pressed, focus-visible, disabled and loading states the same size. Use a visible keyboard focus ring.
 - **Menus and selection** — Match the trigger and popup to the surrounding theme. Keep 20px checkboxes and comfortable label targets. Support arrow keys, Enter, Escape and focus return. Move the selected tab indicator to measured bounds.

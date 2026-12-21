@@ -24,10 +24,27 @@ let file=source('index.html')
 file+='\n<!--\n'+['lucide-static',...fonts.map(name=>'@fontsource-variable/'+name)].map(n=>read('node_modules/'+n+'/LICENSE').replaceAll('--','—')).join('\n')+'\n-->'
 fs.writeFileSync('index.html',file)
 
-// Keep the installable skill self-contained and tied to this exact Studio build.
-const skill='skills/tactile-ui'
-fs.mkdirSync(skill+'/references/demo',{recursive:true})
-fs.writeFileSync(skill+'/assets/studio.html',file)
-for(const name of fs.readdirSync('src').filter(n=>/\.(js|css)$/.test(n))){
- fs.copyFileSync('src/'+name,skill+'/references/demo/'+name)
+// Only design values belong in the portable skill.
+const base=source('style.css'),looks=source('looks.css'),motion=source('motion.js')
+function rules(text,selector){
+ const start=text.indexOf(selector+'{')
+ if(start<0)throw Error('Missing Studio selector '+selector)
+ return Object.fromEntries([...text.slice(start,text.indexOf('}',start)).matchAll(/--([\w-]+):([^;}]+)/g)].map(m=>[m[1],m[2]]))
 }
+
+const styles={}
+for(const [,key,label,direction] of studio.matchAll(/^ (\w+):\['([^']+)','([^']+)'/gm)){
+ const selector='[data-look='+key+']'
+ const light=key==='luma'?rules(base,':root'):rules(looks,selector)
+ const dark=key==='luma'?rules(base,':root.dark'):rules(looks,'.dark '+selector)
+ styles[key]={label,direction,light,dark}
+}
+const modes={}
+for(const [,key,label,hint,factor,curve] of motion.matchAll(/^ (\w+):\['([^']+)','([^']+)',([\d.]+),'([^']+)'/gm)){
+ modes[key]={label,hint,factor:Number(factor),curve}
+}
+const rates=studio.match(/\$\{\[([.\d,]+)\]\.map\(v=>'<button data-pace/)[1].split(',').map(Number)
+require('./gallery-metrics.cjs')(styles).then(measured=>{
+ for(const key of Object.keys(styles))Object.assign(styles[key],measured[key])
+ fs.writeFileSync('skills/tactile-ui/references/presets.json',JSON.stringify({styles,modes,rates},null,2)+'\n')
+}).catch(error=>{console.error(error);process.exitCode=1})

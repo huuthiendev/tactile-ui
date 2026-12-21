@@ -1,7 +1,7 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const path=require('node:path')
-const {resolvePreset}=require('../skills/tactile-ui/scripts/preset.cjs')
+const {resolvePreset}=require('../skills/tactile-ui/scripts/guide.cjs')
 const {pathToFileURL}=require('node:url')
 const base=process.env.STUDIO_URL||pathToFileURL(path.join(__dirname,'..','index.html')).href
 ;(async()=>{

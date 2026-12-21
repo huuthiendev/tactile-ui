@@ -30,13 +30,11 @@ node skills/tactile-ui/scripts/guide.cjs 'Orbit + Cascade (1×)' /absolute/path/
 
 Reapplying a preset updates the generated section and preserves notes outside it. If the guide has manual edits inside the generated section or is independently maintained, reconcile those changes manually.
 
-The preset helper needs Node.js and no npm dependencies. It prints the light and dark reference URLs. An optional second argument exports the scoped stylesheet, browser module, icons and license notices to a fresh directory.
+The guide generator uses Node.js without npm dependencies. It writes only the project guide and its instruction link. To upgrade, replace the previous skill folder with the current folder so obsolete files are removed.
 
-```sh
-node skills/tactile-ui/scripts/preset.cjs 'Luma + Cascade (1×)'
-```
+The build uses Playwright with installed Chrome to measure component typography, sizes and radii for the guide. Set `BROWSER_CHANNEL=chromium` to use Playwright Chromium. Generating a project guide from the installed skill only needs Node.js.
 
-Run `npm run build` after changing Studio to refresh the packaged demo and source references. Edit the original files under `src/`. Refresh any separate installed copy after rebuilding. Run `npm test` to check the demo, commands, component styles and animations.
+After changing Studio in `src/`, run `npm run build` to regenerate the standalone site and the skill’s preset catalog. Run `npm test` to check the site, short prompts and saved guides.
 
 ## Dashboard example
 
