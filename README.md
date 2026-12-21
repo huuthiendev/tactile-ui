@@ -18,10 +18,10 @@
 
 ## Quick start
 
-**1. Run this in your project for all supported agents.** Requires Node.js 20+ and Git access to this private repository.
+**1. Run this in your project and choose your agents.** Requires Node.js 20+ and Git access to this private repository.
 
 ```sh
-npx skills add huuthiendev/tactile-ui --all
+npx skills add huuthiendev/tactile-ui
 ```
 
 **2. [Open Studio](https://huuthiendev.github.io/tactile-ui-demo/)** and choose a style, motion and speed.
