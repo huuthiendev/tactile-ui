@@ -67,8 +67,14 @@ function openDialog(){demo.showModal();play(demo,{opacity:[0,1],transform:['tran
 </script>`
 function cli(source,exit){
  fs.writeFileSync(app,source)
+ const snapshot=()=>fs.readdirSync(dir,{recursive:true}).sort().map(name=>{
+  const file=path.join(dir,name)
+  return [name,fs.statSync(file).isFile()?fs.readFileSync(file):null]
+ })
+ const before=snapshot()
  return new Promise((resolve,reject)=>execFile(process.execPath,[path.join(skill,'scripts/audit.cjs'),dir],{cwd:path.dirname(skill),env:{...process.env,CODEX_HOME:dir,NODE_PATH:path.join(__dirname,'../node_modules')}},(err,out,stderr)=>{
   try{
+   assert.deepEqual(snapshot(),before,'Audit changed the project')
    const reports=JSON.parse(out)
    assert.equal(err?.code??0,exit,JSON.stringify(reports.flatMap(r=>r.errors).slice(0,4)))
    resolve(reports)

@@ -1,11 +1,21 @@
 ---
 name: tactile-ui
-description: Apply a Tactile Studio selection, audit a rendered UI against its TACTITLE.md preset or fix design drift. Follow the saved guide for UI components, pages and design changes, including @tactile-ui and $tactile-ui commands.
+description: Apply a Tactile Studio selection or audit a rendered UI against its TACTITLE.md preset and request approval before corrections. Follow the saved guide for UI components, pages and design changes, including @tactile-ui and $tactile-ui commands.
 ---
 
 # Tactile UI
 
-## Start every UI task with the project
+## Audit
+
+For a standalone `@tactile-ui audit` or `$tactile-ui audit`, follow this workflow before any setup or editing instructions. Audit is read-only. This also applies when an older guide or hook suggests automatic repairs.
+
+1. Read the nearest TACTITLE.md, project decisions and scope. If the guide is missing, report the missing baseline and stop. Never generate or restore files, install packages, change settings or update mappings during review.
+2. Follow [browser verification](references/audit.md) using a current preview or build in a disposable copy. Keep the original project unchanged. Report blocked checks and skipped states separately from confirmed differences.
+3. Group confirmed differences by component. Show expected versus observed values, affected themes or states and the proposed correction. Exclude approved exceptions. If there are no confirmed differences, summarize coverage and stop without asking for approval.
+4. If differences remain, show the report first, then ask “May I fix these findings? You can approve all or select individual items.” Stop and wait for explicit approval. Silence, a declined request or an audit failure never authorizes edits.
+5. After approval, recheck the findings, change only the approved items and rerun the same checks. Report resolved, remaining and skipped items. Get separate approval for new findings or wider shared changes.
+
+## Start implementation with the project
 
 Read applicable project instructions and the nearest TACTITLE.md. Check scope, exceptions and the shared components it names. Preserve existing application behavior, accessibility, data and project conventions.
 
@@ -23,7 +33,7 @@ Treat edit feedback as possible drift. Rebuild through the project's normal work
 
 Run `node scripts/inspect.cjs /absolute/path/to/app` from the skill directory. This lists candidates, not confirmed ownership. Trace the target route through its imports. Check workspace boundaries, manifests and lockfiles, aliases, the active theme provider and dark-mode switch, fonts, UI library, portals, shared controls and tests. Confirm which screens share the affected styles. Preserve their behavior and scope overrides to the request. In a monorepo, inspect the package and relevant shared packages separately.
 
-For **audit**, keep the app read-only. Use automatic discovery and report differences against the saved guide. For **fix**, reproduce deviations first, correct the owning tokens or components within scope and verify again. If no saved design is available, ask for the intended preset. Never silently change the selection.
+If no saved design is available, ask for the intended preset. Never silently change the selection.
 
 ## Set up the project guide
 
@@ -47,4 +57,4 @@ Use the guide as the design specification. Compose the application's own control
 
 Map every changed role to the existing theme and shared controls. Use semantic variables for both modes, including chart series, interaction states and portaled content. Apply fonts with real weights. Use shared motion settings and cancel active effects for reduced motion. Preserve the stack, state, routes and data. Keep app implementation in the app.
 
-For rendered UI, follow [the browser audit](references/audit.md) before delivery. Run it against a real build, repair mismatches within scope and rerun. Use optional selector overrides for ambiguous roles only. Inspect the reported interactions, failures and skips. Check relevant skipped states directly. Report measured coverage, exceptions and unverified states. Never weaken a check to make the result pass.
+For implementation work within the approved scope, follow [the browser audit](references/audit.md) before delivery. Run it against a real build, repair mismatches within scope and rerun. Use optional selector overrides for ambiguous roles only. Inspect the reported interactions, failures and skips. Check relevant skipped states directly. Report measured coverage, exceptions and unverified states. Never weaken a check to make the result pass.

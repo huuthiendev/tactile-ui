@@ -40,7 +40,7 @@ Use these measured interaction states on the matching controls. They override ge
 
 {{controls}}
 
-Check each visible element against its role in both themes, including text, icons, data marks, borders, fills, shadows and focus rings. Check the selected, hover, pressed, disabled, empty, error and expanded states separately. Preserve accessible contrast. Use the search measurements on the field container and inherit its type on the input. {{layout}} For a five-row table use 16px before the pager (14px after a collapsed table with 2px of bottom border space), 10px cell insets, 4px transparent row separation within the measured height and a single continuous surface for an open row. Use 12px horizontal inset on filters and 15px on primary actions. Compare computed values and animation keyframes with the guide in a browser when available. Correct mismatches before delivery.
+Check each visible element against its role in both themes, including text, icons, data marks, borders, fills, shadows and focus rings. Check the selected, hover, pressed, disabled, empty, error and expanded states separately. Preserve accessible contrast. Use the search measurements on the field container and inherit its type on the input. {{layout}} For a five-row table use 16px before the pager (14px after a collapsed table with 2px of bottom border space), 10px cell insets, 4px transparent row separation within the measured height and a single continuous surface for an open row. Use 12px horizontal inset on filters and 15px on primary actions. Compare computed values and animation keyframes with the guide in a browser when available. During implementation, correct mismatches within the requested scope.
 
 ### Component rules
 
@@ -63,6 +63,10 @@ Check each visible element against its role in both themes, including text, icon
 Respect reduced motion immediately. Preserve final layout, visibility and accessibility state without animation. On interruption, continue from the painted value. Clean up observers and animations on unmount. Avoid replay on unrelated renders.
 
 ### Verify before finishing
+
+For a standalone audit, keep the project read-only. Report confirmed differences first and wait for explicit approval before making any changes. If none are found, report coverage without asking for approval. Recheck only approved corrections and report remaining differences.
+
+The following steps apply to implementation and approved corrections.
 
 Read the project decisions for the active theme provider, shared components, optional selector overrides and test commands. Reuse those paths. When the tactile-ui skill is available, follow its references/audit.md and run scripts/audit.cjs against the built UI. Start with automatic discovery. Add selector overrides only for missing or misidentified roles. Fix drift at the owning token or component and repeat the audit. Report unmapped roles and intentional exceptions separately.
 
