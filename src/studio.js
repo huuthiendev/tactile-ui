@@ -1,28 +1,37 @@
 const looks={
- luma:['Luma','Quiet neutrals, soft corners and subtle depth.','<defs><linearGradient id="ap" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e4fcff"/><stop offset=".36" stop-color="#7fb7ff"/><stop offset=".72" stop-color="#734ee9"/><stop offset="1" stop-color="#ffc2eb"/></linearGradient><linearGradient id="ap2" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#f0c6ff"/><stop offset="1" stop-color="#645ce6"/></linearGradient></defs><rect width="160" height="84" fill="#e9edfa"/><circle cx="74" cy="44" r="37" fill="url(#ap)"/><circle cx="96" cy="52" r="24" fill="url(#ap2)" opacity=".88"/><path d="M37 47Q76 62 104 21" stroke="#fff" stroke-width=".9" fill="none"/>'],
- editorial:['Editorial','Warm paper, high-contrast serif type and red ink.','<rect width="160" height="84" fill="#f3e9d5"/><circle cx="108" cy="41" r="27" fill="#fe542f"/><text x="30" y="67" font-family="Georgia,serif" font-size="78" font-style="italic" letter-spacing="-8" fill="#32261c">Aa</text>'],
- blueprint:['Blueprint','Cobalt grids, mono labels and squared controls.','<defs><pattern id="bp" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 11V0H11" fill="none" stroke="#ffffff44"/></pattern></defs><rect width="160" height="84" fill="#2354e5"/><rect width="160" height="84" fill="url(#bp)"/><g fill="none" stroke="white" stroke-width="1.4"><path d="M80 7L112 24V59L80 77L48 59V24Z M48 24L80 42L112 24M80 42V77"/><path d="M80 7V42L48 59M80 42L112 59" stroke-dasharray="3 3"/><path d="M64 15L96 33V68M64 68V33L96 15"/></g>'],
- pop:['Pop','Chunky outlines, hard shadows and vivid candy colors.','<rect width="160" height="84" fill="#f2aae5"/><g stroke="#21172a" stroke-width="2.6" fill="#ffe243" transform="rotate(-12 80 42)"><path d="M66 20Q79 -10 94 20Q128 10 109 42Q132 69 94 64Q80 96 66 64Q29 71 51 42Q29 12 66 20Z"/><ellipse cx="72" cy="35" rx="2" ry="5" fill="#21172a"/><ellipse cx="88" cy="35" rx="2" ry="5" fill="#21172a"/><path d="M65 46Q80 65 95 46" fill="none" stroke-linecap="round"/></g>'],
- grove:['Grove','Moss, clay and generous curves with organic shapes.','<rect width="160" height="84" fill="#dde6bf"/><circle cx="102" cy="31" r="22" fill="#f5a944"/><path d="M0 77Q47 20 104 84H0M62 84Q106 42 160 34V84" fill="#729558"/><g fill="#174634"><path d="M81 83Q27 82 29 28Q82 33 81 83M81 83Q86 38 139 47Q127 88 81 83M80 60Q55 30 83 3Q109 30 80 60"/></g><path d="M80 84L82 19M80 83L44 46M81 82L121 55" fill="none" stroke="#d2e7a8"/>'],
- signal:['Signal','Instrument panels, precise numbers and an electric accent.','<rect width="160" height="84" fill="#1b1d22"/>'+Array.from({length:33},(_,i)=>{let h=5+Math.sin(i/32*Math.PI)**2*(12+Math.cos(i*.52)**2*47);return '<rect fill="#c0fa46" x="'+(15+4*i)+'" y="'+(42-h/2)+'" width="2.3" height="'+h+'" rx="1"/>'}).join('')]
+ luma:['Luma','Quiet neutrals, soft corners and subtle depth.','<defs><linearGradient id="ap" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e4fcff"/><stop offset=".36" stop-color="#7fb7ff"/><stop offset=".72" stop-color="#734ee9"/><stop offset="1" stop-color="#ffc2eb"/></linearGradient><linearGradient id="ap2" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#f0c6ff"/><stop offset="1" stop-color="#645ce6"/></linearGradient></defs><rect x="-100" y="-20" width="360" height="124" fill="#e9edfa"/><circle cx="74" cy="44" r="37" fill="url(#ap)"/><circle cx="96" cy="52" r="24" fill="url(#ap2)" opacity=".88"/><path d="M37 47Q76 62 104 21" stroke="#fff" stroke-width=".9" fill="none"/>'],
+ aura:['Aura','Frosted layers, violet light and soft, floating controls.','<defs><linearGradient id="aura-sky" x2="1" y2=".65"><stop stop-color="#b5edff"/><stop offset=".46" stop-color="#b6afff"/><stop offset="1" stop-color="#ffd2fb"/></linearGradient><linearGradient id="aura-pane" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#b5d2ff" stop-opacity=".7"/><stop offset="1" stop-color="#6823ff" stop-opacity=".95"/></linearGradient></defs><rect x="-100" y="-20" width="360" height="124" fill="url(#aura-sky)"/><g fill="url(#aura-pane)" stroke="#fff" stroke-opacity=".73">'+[0,1,2,3,4].map(i=>'<rect x="58" y="9" width="44" height="66" rx="14" transform="rotate('+(i*18-36)+' 80 83)"/>').join('')+'</g>'],
+ pop:['Pop','Chunky outlines, hard shadows and vivid candy colors.','<rect x="-100" y="-20" width="360" height="124" fill="#f2aae5"/><g stroke="#21172a" stroke-width="2.6" fill="#ffe243" transform="rotate(-12 80 42)"><path d="M66 20Q79 -10 94 20Q128 10 109 42Q132 69 94 64Q80 96 66 64Q29 71 51 42Q29 12 66 20Z"/><ellipse cx="72" cy="35" rx="2" ry="5" fill="#21172a"/><ellipse cx="88" cy="35" rx="2" ry="5" fill="#21172a"/><path d="M65 46Q80 65 95 46" fill="none" stroke-linecap="round"/></g>'],
+ atrium:['Atrium','Open space, pastel panels and sharp orange accents.','<circle cx="27" cy="25" r="14" fill="#ff621d"/><path d="M20 25h14m-7-7v14" stroke="white" stroke-width="2" transform="rotate(-45 27 25)"/>'],
+ float:['Float','Ice blue, airy shadows and rounded typography.','<defs><linearGradient id="float-cover" x2=".85" y2="1"><stop stop-color="#435269"/><stop offset="1" stop-color="#0e182a"/></linearGradient></defs><rect x="-100" y="-20" width="360" height="124" fill="#def6ff"/><g transform="rotate(-13 80 42)"><rect x="45" y="12" width="83" height="51" rx="8" fill="#27c5ef"/><rect x="30" y="22" width="83" height="51" rx="8" fill="url(#float-cover)"/><rect x="39" y="32" rx="2" width="13" height="10" fill="#d8e3eb"/><path d="M40 61h32" stroke="white" stroke-dasharray="2 2" stroke-width="3"/><circle cx="94" cy="61" r="6" fill="white"/><circle cx="101" cy="61" r="6" fill="#51dcff" opacity=".9"/></g>'],
+ orbit:['Orbit','Mint light, glass surfaces and a midnight horizon.','<defs><radialGradient id="mint-halo"><stop stop-color="#073620"/><stop offset=".76" stop-color="#095a36"/><stop offset=".96" stop-color="#41f89f"/><stop offset="1" stop-color="#99ffd4"/></radialGradient></defs><rect x="-100" y="-20" width="360" height="124" fill="#070f0e"/><circle cx="80" cy="178" r="134" fill="url(#mint-halo)"/><g fill="#65ffaf"><path d="M80 7Q81 23 97 24Q81 25 80 41Q79 25 63 24Q79 23 80 7"/><circle cx="49" cy="18" r="1"/><circle cx="121" cy="33" r="1.3"/><circle cx="31" cy="43" r="1"/></g>'],
+ strata:['Strata','Architectural photography, graphite and citrus.','<path fill="#e9ff78" d="M18 44h30v30H18z"/><path stroke="#151515" fill="none" stroke-width="2" d="M25 67l15-15m-14 0h14v14"/>'],
+ halo:['Halo','Centered numbers, open space and a soft blue glow.','<defs><linearGradient id="halo-blue" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#b5d6ff"/></linearGradient></defs><rect x="-100" y="-20" width="360" height="124" fill="url(#halo-blue)"/><path d="M-60 70H20C43 70 46 29 70 45S105 22 136 19" fill="none" stroke="#0676ed" stroke-width="4"/><circle cx="136" cy="19" r="7" fill="#0676ed" stroke="white" stroke-width="3"/>'],
+ premiere:['Premiere','Cinematic red, bold numbers and sharp chart lines.',''],
+ groove:['Groove','Vinyl textures, vibrant covers and rhythmic bars.','']
 }
 const studio=$('#studio'),root=document.documentElement
 let draft={look:'luma',mode:'tactile'},applied={...draft},pinned=null,entered=false,pace=1
 const defaults=()=>({look:'luma',mode:'tactile'})
 const logo=$('h1 svg').outerHTML
 studio.innerHTML=`<div class="studio-top"><div class="s-wrap"><strong>${logo}Tactile <em>Style studio</em></strong>
-<div class="s-actions"><button class="s-quiet" id="cancelPair" hidden>Cancel</button><button class="s-quiet" id="resetPair" aria-label="Reset choices">${icon('rotate-ccw')}<span>Reset</span></button><button id="applyPair">Gallery ${icon('arrow-up-right')}</button><button class="prompt-copy" id="copyPair">${icon('copy')} Copy prompt</button></div></div></div>
+<div class="s-actions"><button class="s-quiet" id="cancelPair" hidden>Cancel</button><button class="s-quiet" id="resetPair" aria-label="Reset choices">${icon('rotate-ccw')}<span>Reset</span></button><button id="applyPair">Gallery ${icon('arrow-up-right')}</button></div></div></div>
 <div class="s-wrap workspace">
 <div class="options">
 <div class="s-line"><h2>Visual style</h2><span>Choose a look</span></div>
-<div class="looks">${Object.entries(looks).map(([key,[label,hint,art]])=>`<button data-look-choice="${key}" title="${hint}"><svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art}</svg><span>${label}</span>${icon('check')}</button>`).join('')}</div>
+<div class="looks">${Object.entries(looks).map(([key,[label,hint,art]])=>`<button data-look-choice="${key}" title="${hint}"><svg viewBox="0 0 160 84" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art}</svg><span>${label}</span>${icon('check')}</button>`).join('')}</div>
 <div class="s-line"><h2>Motion</h2><span>Mix with any style</span></div>
 <div class="moves">${Object.entries(modes).map(([key,[label,hint,,,path]])=>`<button data-move="${key}"><svg viewBox="0 0 42 26" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="${path}"/></svg><span>${label}<small>${hint}</small></span>${icon('check')}</button>`).join('')}</div>
+<section class="prompt-terminal" aria-labelledby="terminalTitle">
+ <div class="terminal-bar"><h3 id="terminalTitle">${icon('terminal')} Agent prompt</h3>
+ <button id="terminalCopy" aria-label="Copy displayed prompt">${icon('copy')} Copy</button></div>
+ <pre id="terminalText" aria-live="polite" aria-atomic="true"></pre>
+</section>
 </div>
 <div class="preview"><div class="s-line"><h2>Live preview</h2><div class="s-actions"><button id="comparePair" aria-pressed="false">${icon('columns-2')} Compare</button><button id="themePair"></button></div></div>
 <div id="boards"></div>
 <div class="s-line player"><button id="playPair">${icon('rotate-ccw')} Replay</button><div class="pace" role="group" aria-label="Motion speed">${[.25,.5,1,1.5].map(v=>'<button data-pace="'+v+'" aria-pressed="'+(v===1)+'">'+v+'×</button>').join('')}</div>
-<button class="prompt-view" id="viewPrompt">${icon('terminal')} View prompt</button></div>
+<button class="prompt-view" id="viewPrompt">${icon('sliders-horizontal')} Edit prompt</button></div>
 <div id="pairStatus" role="status"></div><div id="motionWarning" hidden>Reduced motion is on for this device. Previews will update instantly.</div>
 </div></div>`
 const label=p=>looks[p.look][0]+' + '+modes[p.mode][0]
@@ -33,18 +42,21 @@ let period=0,alerts=true,opened=-1
 const orders=[['MC','Mia Chen','Paid','$349','Studio headphones','Nov 28'],['EB','Evan Brooks','Pending','$148','Mechanical keyboard','Nov 27']]
 function graph(look,id){
  const [val,diff,dates,pts]=periodData[period]
- const path=pts.map((v,i)=>!i?'M0 '+(148-v):['blueprint','signal','pop'].includes(look)?'L'+i*30+' '+(148-v):'C'+(i*30-16)+' '+(148-pts[i-1])+' '+(i*30-15)+' '+(148-v)+' '+i*30+' '+(148-v)).join(' ')
+ // Interpolate only the decorative sample. The gallery plots one bar per day.
+ const chart=look==='groove'?pts.flatMap((y,i)=>{
+  const step=(pts[i+1]-y)/3
+  return i===pts.length-1?[y]:[y,y+step,y+2*step]
+ }):pts
  return `<div class="total"><b>$${val}</b><span>↗ ${diff}%</span></div><div class="gplot"><svg role="img" aria-label="Sample revenue trend, up ${diff} percent" viewBox="0 0 480 148" preserveAspectRatio="none">
- <defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>
  <g stroke="var(--line)" stroke-dasharray="4 4"><path d="M0 14H480M0 55H480M0 96H480M0 137H480"/></g>
- <g class="series"><path d="${path}V148H0Z" fill="url(#g${id})"/><path d="${path}" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/></g></svg><div class="gdates">${dates.split(' ').map(d=>'<span>'+d+'</span>').join('')}</div></div>`
+ <g class="series">${revenueSeries(look,'sample-'+id,chart.map(v=>148-v),480,148)}</g></svg><div class="gdates">${dates.split(' ').map(d=>'<span>'+d+'</span>').join('')}</div></div>`
 }
 function board(p,id){
  const {look,mode}=p
  return `<div class="board" data-look="${look}" data-motion="${mode}" style="--curve:${modes[mode][3]};--tempo:${modes[mode][2]/pace}">
  <div class="pair-heading">${pinned?(id?'Trying':'Pinned')+' · ':''}${label(p)}</div>
  <div class="sample">
- <section class="s-panel revenue"><div class="s-row"><h3>Revenue</h3><div class="period" style="--period:${period}">${['Week','Month'].map((s,i)=>'<button data-period="'+i+'" aria-pressed="'+(i===period)+'">'+s+'</button>').join('')}</div></div>
+ <section class="s-panel revenue">${metricArt}<div class="s-row"><h3>Revenue</h3><div class="period" style="--period:${period}">${['Week','Month'].map((s,i)=>'<button data-period="'+i+'" aria-pressed="'+(i===period)+'">'+s+'</button>').join('')}</div></div>
  <div class="s-graph">${graph(look,id)}</div></section>
  <section class="s-panel recent"><div class="s-row"><h3>Recent orders</h3><button role="switch" aria-label="Order alerts" aria-checked="${alerts}" class="alert-switch">${icon('bell')}<i></i></button></div>
  ${orders.map(([name,cust,status,price,prod,date],i)=>`<div class="s-order"><button class="s-row" aria-expanded="${opened===i}" data-row="${i}"><i>${name}</i><b>${cust}</b><span>${status}</span><strong>${price}</strong>${icon('chevron-down')}</button><div class="s-extra" ${opened===i?'':'hidden'}><div>${prod}<span>${date}</span></div></div></div>`).join('')}
@@ -62,11 +74,11 @@ function replayBoard(box,chartOnly=false){
   play($('.alert-switch i',box),{scale:[.7,1.09,1]},400,200)
  }
  play($('.total',box),reveal,420,60)
- play($('.series',box),{clipPath:['inset(0 100% 0 0)','inset(0 0 0 0)']},850,85)
+ revealRevenue($('.series',box),box.dataset.look,play,850,85)
 }
 function replaySamples(){
  $$('.board').forEach(box=>{
-  $$('.s-panel,.total,.series,.s-order,.alert-switch i',box).forEach(el=>el.getAnimations().filter(a=>a.constructor.name==='Animation').forEach(a=>a.cancel()))
+  $$('.s-panel,.total,.series,.series rect,.s-order,.alert-switch i',box).forEach(el=>el.getAnimations().filter(a=>a.constructor.name==='Animation').forEach(a=>a.cancel()))
   replayBoard(box)
  })
 }
@@ -86,7 +98,7 @@ function render(){
  $('#motionWarning').hidden=!systemMotion.matches
  $('#playPair').disabled=systemMotion.matches||draft.mode==='still'&&(!pinned||pinned.mode==='still')
  $('#pairStatus').textContent=pinned?'The first preview is pinned. Change the second with the style and motion controls.':'Preview a style, then copy the prompt or open Gallery to try all 26 components.'
- syncTheme();replaySamples();syncPreset()
+ syncTheme();replaySamples();syncPreset();refreshPrompt()
 }
 $('#boards').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return

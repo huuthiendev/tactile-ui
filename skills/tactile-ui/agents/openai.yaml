@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tactile UI"
+  short_description: "Create and follow a project UI design guide"
+  default_prompt: "Use $tactile-ui to follow this project's TACTITLE.md for the requested interface."

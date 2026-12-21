@@ -61,6 +61,7 @@ $$('nav button').forEach((b,n)=>b.onclick=()=>{
 })
 function burst(el,colors=['#fe542b','#ffb000','#ffcc27','#ff813a']){
  if(reduced.matches||motionMode==='fade')return
+ if(document.body.dataset.look!=='luma')colors=[1,2,3,4].map(i=>'var(--series'+i+')')
  for(let i=0;i<22;i++){
  let a=i*2.4, x=Math.cos(a)*(65+i*2),y=Math.sin(a)*53-32,p=document.createElement('i')
  p.style.cssText='position:absolute;pointer-events:none;z-index:10;width:6px;height:9px;left:50%;top:43%;border-radius:2px;background:'+colors[i%colors.length]
@@ -100,7 +101,10 @@ tile('Card wallet','Widgets','wallet','<div class="stack"><button class="deck" a
  show(0,true)
  return {replay(d){cards.forEach((c,i)=>anim(c,{transform:['translateY(22px) scale(.9)',c.style.transform]},650,d+80*(2-c.dataset.pos),'cubic-bezier(.18,.82,.2,1.16)'))}}
 })
-const rings=[['#ff3a1c','#ff7752'],['#71cf09','#a2ed25'],['#009ee9','#29d6ff']]
+const rings=[['#ff3a1c','#ff7752'],['#71cf09','#a2ed25'],['#009ee9','#29d6ff']].map(([base,light],i)=>{
+ const color='--series'+(i+1)
+ return ['var('+color+','+base+')','color-mix(in srgb,var('+color+','+light+') 84%,white)']
+})
 function ring([a,b],i){
  let r=78-i*22
  return '<defs><linearGradient id="arc'+i+'" x2="1" y2="1"><stop stop-color="'+b+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs><circle r="'+r+'" stroke="'+a+'" opacity=".15"/><circle class="arc" r="'+r+'" stroke="url(#arc'+i+')" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path d="M-5 0h10m-4-4 4 4-4 4" transform="translate(0 -'+r+') rotate('+(i===2?-90:0)+')" stroke="#171717" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>'
@@ -126,6 +130,12 @@ tile('Activity rings','Widgets','chart-no-axes-column','<div class="stack"><div 
 
 function landscape(canvas,n){
  const ctx=canvas.getContext('2d'),pal=[['#fc5422','#ffbe70','#ffe7a8','#e84311','#a02b17','#501d1b','#1d1919'],['#187ab3','#f9d4a9','#fff7bc','#51798d','#265064','#1a3542','#0c202e'],['#f0b23b','#fae6af','#fffcdb','#b4b35c','#587447','#224332','#0a211a']][n]
+ // Tint the album illustration with the same permanent inks as the wallet.
+ const css=getComputedStyle(canvas)
+ if(css.getPropertyValue('--art')){
+  const tint=i=>css.getPropertyValue(i<2?'--warm':i<4?'--art':'--deep')
+  pal.forEach((color,i)=>{if(i!==2)pal[i]='color-mix(in srgb,'+tint(i)+' 65%,'+color+')'})
+ }
  let seed=78+n,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  let g=ctx.createLinearGradient(0,0,0,370);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);ctx.fillStyle=g;ctx.fillRect(0,0,500,500)
  ctx.fillStyle=pal[2];ctx.beginPath();ctx.arc(294-60*n,206,87,0,Math.PI*2);ctx.fill()
@@ -161,7 +171,7 @@ tile('Now playing','Widgets','music-2','<div class="stack"><div class="album"><d
  function change(delta){id=(id+delta+3)%3;step=0;landscape(q('canvas'),id);q('.track').textContent=tracks[id][0];q('.artist').textContent=tracks[id][1]
  if(timer)toggle(true);anim(q('canvas'),{transform:['translateX(25px)','none'],opacity:[.5,1]});pop(q('.track'))}
  change(0);all('.transport button').forEach((b,i)=>b.onclick=()=>i===1?toggle(!timer):change(i-1))
- return {replay:d=>anim(q('.vinyl'),{translate:['-55px','4px','0px']},740,d),hide:()=>toggle(false)}
+ return {restyle:()=>landscape(q('canvas'),id),replay:d=>anim(q('.vinyl'),{translate:['-55px','4px','0px']},740,d),hide:()=>toggle(false)}
 })
 
 const fire='<svg class="fire" viewBox="0 0 120 120"><defs><linearGradient id="hot" x1=".2" y1="1" x2=".8" y2=".05"><stop stop-color="#ffc409"/><stop offset=".49" stop-color="#ff7600"/><stop offset="1" stop-color="#ff3722"/></linearGradient><linearGradient id="core" x1=".4" y1=".2" x2=".55" y2="1"><stop stop-color="#fffb9e"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><g fill="url(#hot)"><path d="M44 9Q41 2 51 6C72 16 80 32 79 48Q90 44 92 31Q93 26 97 32C133 85 96 114 62 114C21 114 4 80 19 49Q21 44 23 50L31 60C27 40 55 32 44 9Z"/><path d="M14 14q-8 13 5 14 6-6-5-14M107 9q-13 10-4 14 7 0 4-14"/></g><path fill="url(#core)" d="M58 51C62 76 33 78 43 100C52 121 88 111 84 86Q79 95 75 92C80 79 74 61 58 51Z"/></svg>'

@@ -52,7 +52,7 @@ function orders(){
  date:28-i,productIcon:['headphones','lamp-desk','camera','keyboard','cable','speaker','laptop'][(i*3)%7],amount:[349,185,69,148,89,229,119][i*3%7],status:['Paid','Pending','Paid','Refunded','Paid','Paid','Pending'][i%7],
  card:['Visa','Mastercard','Amex'][i%3],last4:'•••• '+['4242','8851','1005','6432','3719'][i%5],
  shipping:i%3===2?'Express':'Standard',city:['San Francisco','Austin','Boston','Seattle','Chicago','Denver'][i%6],
- initials:customer.split(' ').map(s=>s[0]).join(''),hue:[19,210,159,325,46,185][i%6]}))
+ initials:customer.split(' ').map(s=>s[0]).join(''),hue:[19,210,159,325,46,185][i%6],series:i%4+1}))
  const fields=['id','customer','product','date','status','amount']
  const headers=['Order','Customer','Product','Date','Status','Amount'].map((s,i)=>'<th><button data-field="'+fields[i]+'">'+s+' @chevrons-up-down</button></th>').join('')
  tile('Orders','Tables','table-2','<div class="order-tools"><label class="finder">@search<input type="search" placeholder="Search orders" aria-label="Search orders"></label><button class="statuspick">@list-filter<span></span>@chevron-down</button><button class="export" title="Export filtered orders" aria-label="Export CSV">@download<span>Export CSV</span></button></div><div class="order-wrap"><table aria-label="Sample orders"><thead><tr><th><input type="checkbox" aria-label="Select page"></th>'+headers+'<th></th></tr></thead><tbody></tbody></table></div><div class="pager"><span aria-live="polite"></span><div class="pagebuttons"></div></div>',(q,all)=>{
@@ -81,7 +81,7 @@ function orders(){
  results.sort((a,b)=>dir*(typeof a[key]==='string'?a[key].localeCompare(b[key]):a[key]-b[key]))
  shown=results.slice(page*size,(page+1)*size)
  all('thead button').forEach(b=>{let active=b.dataset.field===key;b.parentElement.setAttribute('aria-sort',active?(dir===1?'ascending':'descending'):'none');$('use',b).setAttribute('href','#i-'+(active?(dir===1?'arrow-up':'arrow-down'):'chevrons-up-down'))})
- body.innerHTML=shown.map(r=>'<tr data-id="'+r.id+'"><td><input type="checkbox" aria-label="Select order '+r.id+'" value="'+r.id+'"></td><td>#'+r.id+'</td><td><div class="customer"><i style="--h:'+r.hue+'">'+r.initials+'</i>'+r.customer+'</div></td><td>'+r.product+'</td><td>Nov '+r.date+'</td><td><span class="tag '+r.status+'">'+r.status+'</span></td><td>'+money(r.amount)+'</td><td><button aria-label="Details for '+r.id+'" aria-expanded="false">'+icon('chevron-down')+'</button></td></tr>').join('')||'<tr><td class="zero" colspan="'+columnCount()+'">No matching orders <button>Clear filters</button></td></tr>'
+ body.innerHTML=shown.map(r=>'<tr data-id="'+r.id+'"><td><input type="checkbox" aria-label="Select order '+r.id+'" value="'+r.id+'"></td><td>#'+r.id+'</td><td><div class="customer"><i style="--h:'+r.hue+';--avatar-tone:var(--series'+r.series+');--cover:var(--cover-'+r.series+')">'+r.initials+'</i>'+r.customer+'</div></td><td>'+r.product+'</td><td>Nov '+r.date+'</td><td><span class="tag '+r.status+'">'+r.status+'</span></td><td>'+money(r.amount)+'</td><td><button aria-label="Details for '+r.id+'" aria-expanded="false">'+icon('chevron-down')+'</button></td></tr>').join('')||'<tr><td class="zero" colspan="'+columnCount()+'">No matching orders <button>Clear filters</button></td></tr>'
  const n=Math.ceil(results.length/size)
  q('.pagebuttons').innerHTML='<button aria-label="Previous page" '+(page===0?'disabled':'')+'>'+icon('chevron-left')+'</button>'+Array.from({length:n},(_,i)=>'<button aria-label="Page '+(i+1)+'" aria-pressed="'+(i===page)+'">'+(i+1)+'</button>').join('')+'<button aria-label="Next page" '+(page>=n-1?'disabled':'')+'>'+icon('chevron-right')+'</button>'
  all('.pagebuttons button').forEach((b,i)=>b.onclick=()=>{page=i===0?page-1:i===n+1?page+1:i-1;open=null;render();let next=all('.pagebuttons button')[i];(next.disabled?all('.pagebuttons button')[page+1]:next).focus({preventScroll:true})})
@@ -148,7 +148,7 @@ function budget(){
  let sum=0,valid=true
  inputs.forEach((el,i)=>{
  const ok=el.value!==''&&el.validity.valid;let pct=ok?Math.round(spent[i]/+el.value*100):0;valid=valid&&ok;sum+=+el.value
- el.setAttribute('aria-invalid',!ok);all('.usage i')[i].style.width=Math.min(pct,100)+'%';all('.usage i')[i].style.background=pct>100?'#fa5730':'#2778ff'
+ el.setAttribute('aria-invalid',!ok);all('.usage i')[i].style.width=Math.min(pct,100)+'%';all('.usage i')[i].style.background=pct>100?'var(--error,#fa5730)':'var(--accent,#2778ff)'
  all('td span')[i].textContent=ok?pct+'%':'—';all('td span')[i].title=money(spent[i])+' used'
  })
  q('.sum strong').textContent=valid?money(sum):'Enter 1–99,999';if(valid)pop(q('.sum strong'))
@@ -159,8 +159,50 @@ function budget(){
  },'fluid half budget')
 }
 
+// Use the same curve, fill and ink in the comparison boards and the gallery.
+// IDs are unique because several SVG charts can be on screen at once.
+function revenueSeries(look,id,ys,width,height){
+ const step=width/(ys.length-1)
+ if(look==='groove'){
+  // Keep each bar centered on the same date as the inspection marker.
+  const bar=Math.min(22,step*.66)
+  return ys.map((y,i)=>`<rect x="${i*step-bar/2}" y="${y}" width="${bar}" height="${height-y}" rx="${Math.min(4,bar/2)}" fill="var(--accent)"/>`).join('')
+ }
+ const straight=look==='pop'||look==='strata'||look==='premiere'
+ const path=ys.map((y,i)=>{
+  const x=i*step
+  if(!i)return 'M0 '+y
+  return straight?'L'+x+' '+y:'C'+(x-step*.55)+' '+ys[i-1]+','+(x-step*.45)+' '+y+','+x+' '+y
+ }).join(' ')
+ const area=path+' V'+height+' H0 Z'
+ const line=look==='aura'?'url(#'+id+'-line)':'var(--accent,#267aff)'
+ let nodes=''
+ if(look==='halo'||look==='premiere')nodes=`<circle cx="${width}" cy="${ys.at(-1)}" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`
+ if(look==='float')nodes=ys.map((y,i)=>i%Math.ceil(ys.length/7)===0?`<circle cx="${i*step}" cy="${y}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>`:'').join('')
+ return `<defs>
+ <linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent,#267aff)" stop-opacity=".31"/><stop offset="1" stop-color="var(--accent,#267aff)" stop-opacity=".015"/></linearGradient>
+ ${look==='aura'?`<linearGradient id="${id}-line"><stop stop-color="var(--series2)"/><stop offset=".44" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--series3)"/></linearGradient>`:''}
+ </defs><path fill="url(#${id})" d="${area}"/><path stroke="${line}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none" d="${path}"/>${nodes}`
+}
+
+function revealRevenue(group,look,play,duration,delay){
+ if(look==='groove'){
+  const bars=group.querySelectorAll('rect')
+  bars.forEach((bar,i)=>play(bar,{transform:['scaleY(0)','scaleY(1)']},duration*.52,delay+duration*.45*i/bars.length))
+ }else if(look==='halo'){
+  play(group,{opacity:[0,1],transform:['translateY(12px)','none']},duration*.8,delay)
+ }else{
+  play(group,{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']},duration,delay)
+ }
+}
+
+// Decorative layer shared by the sample and the full revenue card.
+const metricArt='<div class="metric-art" aria-hidden="true"><i></i></div>'
 function trend(){
- tile('Revenue trend','Charts','chart-spline','<div class="charttop"><div><strong></strong><span class="delta"></span></div>'+pillset(['7D','30D','90D'],1)+'</div><div class="plot"><div class="levels"></div><svg class="trend-svg" viewBox="0 0 600 170" preserveAspectRatio="none"><defs><linearGradient id="ocean" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2377ff" stop-opacity=".31"/><stop offset="1" stop-color="#2377ff" stop-opacity=".015"/></linearGradient></defs><g></g></svg><div class="marker"><span></span><i></i></div><input aria-label="Inspect daily revenue" type="range" min="0" step="1"></div><div class="dates"></div>',(q,all)=>{
+ tile('Revenue trend','Charts','chart-spline',metricArt+'<div class="charttop"><div><strong></strong><span class="delta"></span></div>'+pillset(['7D','30D','90D'],1)+'</div><div class="plot"><div class="levels"></div><svg class="trend-svg" viewBox="0 0 600 170" preserveAspectRatio="none"><g></g></svg><div class="marker"><span></span><i></i></div><input aria-label="Inspect daily revenue" type="range" min="0" step="1"></div><div class="dates"></div>',(q,all)=>{
+ // Keep the backdrop fixed to the full card while the plot animates.
+ const art=q('.metric-art')
+ art.closest('.tile').prepend(art)
  const values=Array.from({length:180},(_,i)=>Math.round(280+3*i+101*Math.sin(i*1.18)+76*Math.cos(i*.78)+79*Math.sin(i*.23)))
  values.splice(-30,30,460,525,494,605,610,570,667,748,693,663,705,646,580,610,749,779,854,785,816,966,919,853,903,962,940,1014,1097,1031,1078,1154)
  const slider=q('input'),group=q('g'),mark=q('.marker')
@@ -174,7 +216,7 @@ function trend(){
  q('.marker span').style.top=y<35?'calc('+y+'% + 15px)':'calc('+y+'% - 42px)'
  }
  function reveal(d=0){
- anim(group,{clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']},920,d)
+ revealRevenue(group,document.body.dataset.look,anim,920,d)
  anim(mark,{opacity:[0,1]},310,d+580)
  }
  function draw(index){
@@ -183,11 +225,7 @@ function trend(){
  dates=series.map((_,i)=>new Date(2026,10,31-days+i).toLocaleDateString('en-US',{month:'short',day:'numeric'}))
  const sum=a=>a.reduce((s,n)=>s+n,0),total=sum(series),diff=(total/sum(values.slice(-days*2,-days))-1)*100
  q('strong').textContent=money(total);q('.delta').textContent=(diff>0?'↗ +':'↘ ')+diff.toFixed(1)+'%';q('.delta').title='Change from previous '+days+' days'
- const step=600/(days-1),ys=series.map(v=>170-v/1200*170)
- let path='M0 '+ys[0]
- for(let i=1;i<days;i++){let x=i*step;path+=' C'+(x-step*.55)+' '+ys[i-1]+','+(x-step*.45)+' '+ys[i]+','+x+' '+ys[i]}
- if(['pop','blueprint','signal'].includes(document.body.dataset.look))path=ys.map((v,i)=>(i?'L':'M')+i*step+' '+v).join(' ')
- group.innerHTML='<path fill="url(#ocean)" d="'+path+' L600 170 H0 Z"/><path stroke="#267aff" stroke-width="3" vector-effect="non-scaling-stroke" fill="none" d="'+path+'"/>'
+ group.innerHTML=revenueSeries(document.body.dataset.look,'ocean',series.map(v=>170-v/1200*170),600,170)
  q('.levels').innerHTML=[1200,900,600,300,0].map(v=>'<span><b>'+money(v)+'</b></span>').join('')
  q('.dates').innerHTML=Array.from({length:5},(_,i)=>'<span>'+dates[Math.round((days-1)*i/4)]+'</span>').join('')
  show(Math.round(.68*(days-1)));reveal();pop(q('strong'))
@@ -199,7 +237,7 @@ function trend(){
  },'fluid wide trend')
 }
 function donut(){
- const data=[['Direct',42,'#2878ff'],['Search',28,'#ff6b2d'],['Social',18,'#ffbd24'],['Referral',12,'#19bf96']]
+ const data=[['Direct',42,'var(--series1,#2878ff)'],['Search',28,'var(--series2,#ff6b2d)'],['Social',18,'var(--series3,#ffbd24)'],['Referral',12,'var(--series4,#19bf96)']]
  tile('Traffic sources','Charts','chart-pie','<div class="wheel"><svg viewBox="-90 -90 180 180" aria-hidden="true"></svg><div><strong></strong><small></small></div></div><div class="legends">'+data.map(([s,v,c])=>'<button><i style="background:'+c+'"></i>'+s+'<b>'+v+'%</b></button>').join('')+'</div>',(q,all)=>{
  let offset=0,current=-1
  q('.wheel svg').innerHTML=data.map(([,v,c])=>{let a=offset;offset+=v;return '<circle r="71" transform="rotate(-90)" stroke="'+c+'" fill="none" stroke-width="26" stroke-dasharray="'+(v-1)+' '+(101-v)+'" stroke-dashoffset="'+(-a)+'" pathLength="100"/>'}).join('')
@@ -282,7 +320,7 @@ tile('Date picker','Forms','calendar-days','<div class="cal"><div><button aria-l
  all('.cal>div:first-child button').forEach((b,i)=>b.onclick=()=>{let dir=i?1:-1;view.setMonth(view.getMonth()+dir);draw(dir)})
  draw();return {replay:()=>draw()}
 },'formbox')
-tile('Multi-select','Forms','list-checks','<div class="check-list"><div class="tree-top"><strong></strong><button></button></div>'+['Product design','Engineering','Research','Marketing'].map((s,i)=>'<label><i style="background:'+['#fe6836','#187dff','#19bc92','#f9b820'][i]+'"></i>'+s+'<input type="checkbox" '+(i%2?'':'checked')+'></label>').join('')+'</div>',(q,all)=>{
+tile('Multi-select','Forms','list-checks','<div class="check-list"><div class="tree-top"><strong></strong><button></button></div>'+['Product design','Engineering','Research','Marketing'].map((s,i)=>'<label><i style="background:'+['var(--series2,#fe6836)','var(--series1,#187dff)','var(--series4,#19bc92)','var(--series3,#f9b820)'][i]+'"></i>'+s+'<input type="checkbox" '+(i%2?'':'checked')+'></label>').join('')+'</div>',(q,all)=>{
  const inputs=all('input')
  function sync(){let count=inputs.filter(c=>c.checked).length;q('strong').textContent=count+' of 4 teams';q('.tree-top button').textContent=count===4?'Clear all':'Select all'}
  inputs.forEach(c=>c.onchange=sync)

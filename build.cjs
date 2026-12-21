@@ -9,10 +9,42 @@ const app=section('app.js')
  .replace('/*FEEDBACK*/',()=>section('feedback.js'))
  .replace('/*CONTROLS*/',()=>section('controls.js'))
  .replace('/*GALLERY*/',()=>section('gallery.js'))
-const css=source('style.css')+'\n'+source('gallery.css')+source('studio.css')+source('prompt.css')
+const fonts=['inter','outfit','manrope']
+const base64=file=>fs.readFileSync(file).toString('base64')
+const embeddedFonts=fonts.map(name=>{
+ const data=base64('node_modules/@fontsource-variable/'+name+'/files/'+name+'-latin-wght-normal.woff2')
+ return `@font-face{font-family:${name};src:url(data:font/woff2;base64,${data});font-weight:${name==='manrope'?'200 800':'100 900'};font-display:swap}`
+}).join('\n')
+const photos=['atrium','strata'].map(name=>`--${name}-photo:url(data:image/jpeg;base64,${base64('src/assets/'+name+'.jpg')})`).join(';')
+const css=embeddedFonts+'\n:root{'+photos+'}\n'+source('style.css')+'\n'+source('gallery.css')+source('studio.css')+source('prompt.css')+source('looks.css')
 let file=source('index.html')
  .replace('/*CSS*/',()=>css)
  .replace('/*JS*/',()=>app+'\n;(()=>{\n'+studio+'\n})()\n')
- .replace('SYMBOLS',()=>icons).replace('FONTDATA',fs.readFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2').toString('base64'))
-file+='\n<!--\n'+['lucide-static','@fontsource-variable/inter'].map(n=>read('node_modules/'+n+'/LICENSE').replaceAll('--','—')).join('\n')+'\n-->'
+ .replace('SYMBOLS',()=>icons)
+file+='\n<!--\n'+['lucide-static',...fonts.map(name=>'@fontsource-variable/'+name)].map(n=>read('node_modules/'+n+'/LICENSE').replaceAll('--','—')).join('\n')+'\n-->'
 fs.writeFileSync('index.html',file)
+
+// Only design values belong in the portable skill.
+const base=source('style.css'),looks=source('looks.css'),motion=source('motion.js')
+function rules(text,selector){
+ const start=text.indexOf(selector+'{')
+ if(start<0)throw Error('Missing Studio selector '+selector)
+ return Object.fromEntries([...text.slice(start,text.indexOf('}',start)).matchAll(/--([\w-]+):([^;}]+)/g)].map(m=>[m[1],m[2]]))
+}
+
+const styles={}
+for(const [,key,label,direction] of studio.matchAll(/^ (\w+):\['([^']+)','([^']+)'/gm)){
+ const selector='[data-look='+key+']'
+ const light=key==='luma'?rules(base,':root'):rules(looks,selector)
+ const dark=key==='luma'?rules(base,':root.dark'):rules(looks,'.dark '+selector)
+ styles[key]={label,direction,light,dark}
+}
+const modes={}
+for(const [,key,label,hint,factor,curve] of motion.matchAll(/^ (\w+):\['([^']+)','([^']+)',([\d.]+),'([^']+)'/gm)){
+ modes[key]={label,hint,factor:Number(factor),curve}
+}
+const rates=studio.match(/\$\{\[([.\d,]+)\]\.map\(v=>'<button data-pace/)[1].split(',').map(Number)
+require('./gallery-metrics.cjs')(styles).then(({result:measured,playback,interactions})=>{
+ for(const key of Object.keys(styles))Object.assign(styles[key],measured[key])
+ fs.writeFileSync('skills/tactile-ui/references/presets.json',JSON.stringify({styles,modes,rates,playback,interactions},null,2)+'\n')
+}).catch(error=>{console.error(error);process.exitCode=1})

@@ -1,31 +1,41 @@
-# Tactile Style Studio
+<h1 align="center">Tactile UI</h1>
 
-Choose a look and motion, compare them on live components, then copy a project prompt into your coding agent. The demo runs locally in a single HTML file with embedded fonts and icons.
+<p align="center">
+  Pick a style and motion in Studio. Give your coding agent one prompt to use them across your project.
+</p>
 
-## Try it
+<p align="center">
+  <a href="https://huuthiendev.github.io/tactile-ui/"><strong>Open Studio ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#quick-start">Quick start</a>
+  &nbsp; · &nbsp;
+  <a href="examples/Forma.html">Dashboard example</a>
+</p>
 
-Download [index.html](index.html) from the repository and open the downloaded file in a modern browser. No account, API key or installed agent skill is needed to run the file.
+[![Studio showing Orbit and Cascade in dark mode with a revenue chart and recent orders](docs/studio.png)](https://huuthiendev.github.io/tactile-ui/#style=orbit&motion=cascade&speed=1&theme=dark)
 
-1. Choose a style, motion, speed and light or dark theme.
-2. Select **Compare** to pin the first preview while you try a different combination. The time range, alert switch and order rows update together.
-3. Click **Copy prompt** to restyle the current screen. For a different task, open **View prompt**, choose **Restyle UI**, **Build new** or **Motion only**, add an optional brief and copy the result.
-4. Paste the text into your coding agent with the intended project open. The prompt includes concrete design and motion instructions.
-5. Select **Gallery** to see the combination on 26 demos. Use the style button in the header to edit it again.
+<p align="center">10 visual styles &nbsp; · &nbsp; 8 motion presets &nbsp; · &nbsp; 26 interactive demos</p>
 
-Motion only preserves the current visuals. Still disables decorative motion. System reduced-motion preferences take precedence in the preview.
+## Quick start
 
-## Privacy and sharing
-
-The demo generates prompts in the browser. Project instructions are included in the text you copy and excluded from the preset link. The link contains only style, motion, speed and theme. Opening the file directly gives you a preset fragment to append to another copy of the file. Localhost links require the local server.
-
-## Development
-
-The editable source is in `src/`. The generated `index.html` at the repository root includes the Inter and Lucide license notices. Rebuild it after editing the source.
+**1. Run this in your project and choose your agents.** Requires Node.js 20+ and Git.
 
 ```sh
-npm ci
-npm run build
-npm test
+npx skills add huuthiendev/tactile-ui
 ```
 
-The browser tests use installed Chrome by default. Set `BROWSER_CHANNEL=chromium` to use a Playwright Chromium installation. To check links locally, run `python3 -m http.server 50841 --bind 127.0.0.1` from this folder and open http://127.0.0.1:50841/.
+**2. [Open Studio](https://huuthiendev.github.io/tactile-ui/)** and choose a style, motion and speed.
+
+**3. Start a new chat** in your coding agent with your project open and paste the prompt from Studio.
+
+```text
+@tactile-ui Apply Orbit + Cascade (1×) to the current pages in light and dark modes.
+```
+
+Use your agent’s skill syntax if needed. In Codex, try `$tactile-ui` if `@` opens the file picker.
+
+## Keep the style across sessions
+
+Tactile UI saves your choices in `TACTITLE.md` and links it from `AGENTS.md`. Keep both files in your project so future changes follow the same design.
+
+Run `@tactile-ui audit` to check your UI against the saved design. If it finds differences, it shows them and asks for approval before changing anything.
