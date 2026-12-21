@@ -18,21 +18,21 @@
 
 ## Quick start
 
-**1. Install once.** Requires Node.js 20+ and Git access to this private repository.
+**1. Run this in your project for all supported agents.** Requires Node.js 20+ and Git access to this private repository.
 
 ```sh
-npx skills add 'huuthiendev/tactile-ui#feat/short-prompts' -a codex -g -y
+npx skills add huuthiendev/tactile-ui --all
 ```
 
 **2. [Open Studio](https://huuthiendev.github.io/tactile-ui-demo/)** and choose a style, motion and speed.
 
-**3. Start a new Codex chat** in your project and paste the prompt from Studio.
+**3. Start a new chat** in your coding agent with your project open and paste the prompt from Studio.
 
 ```text
 @tactile-ui Apply Orbit + Cascade (1×) to the current pages in light and dark modes.
 ```
 
-If `@` opens the file picker, use `$tactile-ui`.
+Use your agent’s skill syntax if needed. In Codex, try `$tactile-ui` if `@` opens the file picker.
 
 ## Keep the style across sessions
 
