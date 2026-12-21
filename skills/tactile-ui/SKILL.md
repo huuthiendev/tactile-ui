@@ -13,6 +13,12 @@ Read applicable project instructions and the nearest TACTITLE.md. Check scope, e
 - **Initial setup or explicit preset change** — Follow the setup below. A local exception belongs in project decisions. Keep the broader preset intact.
 - **One-off preview** — Respect requests for temporary work. Keep any temporary guide outside the project.
 
+## Automatic Codex checks
+
+When the optional hooks supply a guide, follow it for UI work even when the prompt only names a feature. Respect project exceptions and leave non-UI tasks alone. Hook installation and trust are user setup steps. Never register hooks just because a project contains a guide.
+
+Treat edit feedback as possible drift. Rebuild through the project's normal workflow after the final UI change. Run `node scripts/audit.cjs /absolute/path/to/app` from the skill directory. Let the browser discover components first. Check [audit coverage](references/audit.md) and verify unmapped states directly. The completion hook checks local builds only and may request one more pass. Report skipped checks and confirmed exceptions.
+
 ## Discover the app before editing
 
 Run `node scripts/inspect.cjs /absolute/path/to/app` from the skill directory. This lists candidates, not confirmed ownership. Trace the target route through its imports. Check workspace boundaries, manifests and lockfiles, aliases, the active theme provider and dark-mode switch, fonts, UI library, portals, shared controls and tests. Confirm which screens share the affected styles. Preserve their behavior and scope overrides to the request. In a monorepo, inspect the package and relevant shared packages separately.

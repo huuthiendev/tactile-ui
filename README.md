@@ -45,6 +45,27 @@ Keep both files in your project. Add exceptions under **Project decisions** so t
 Ask for `@tactile-ui audit` to check the current page or `@tactile-ui fix` to correct drift. The skill inspects the app’s existing theme and components first. Its [browser audit](skills/tactile-ui/references/audit.md) uses Playwright and Chrome to discover components and compare rendered styles, safe interactions and animations with Studio in both themes. Unmapped components still need review.
 
 <details>
+<summary><strong>Enable automatic checks in Codex</strong></summary>
+
+After installing the skill, run this once on macOS or Linux with Node.js 20+ and Chrome.
+
+```sh
+home="${CODEX_HOME:-$HOME/.codex}"
+npm install --prefix "$home/tactile-ui-runtime" --ignore-scripts --save-exact playwright@1.66.0
+node "$home/skills/tactile-ui/scripts/install-hooks.cjs" install
+```
+
+Review the three commands ending in `# tactile-ui:codex:v1` in **Settings → Hooks** or `/hooks`. Start a new chat inside a project with `TACTITLE.md`. Try “Add a reset button to the order filters.”
+
+- **Prompt** · Codex gets the nearest guide up to the Git root. Projects without one stay quiet.
+- **Edit** · After a patch or shell command, the hook checks changed UI files for new literal values that may conflict with the preset.
+- **Finish** · With a current local HTML build, the hook discovers and exercises controls in both themes. [Selector overrides](skills/tactile-ui/references/audit.md) are optional. It can ask for one correction pass. The agent handles builds and any live server checks.
+
+The browser uses a separate Playwright install. Manual guides, unmapped states and dynamic styles need direct review. To uninstall only these handlers, run `node "$home/skills/tactile-ui/scripts/install-hooks.cjs" remove` in the same shell.
+
+</details>
+
+<details>
 <summary><strong>Generate the guide without changing the UI</strong></summary>
 
 From the repository root, point the command at an existing app directory.
