@@ -42,6 +42,8 @@ The [skill](skills/tactile-ui/SKILL.md) saves your palette, typography, spacing,
 
 Keep both files in your project. Add exceptions under **Project decisions** so they survive preset changes.
 
+Ask for `@tactile-ui audit` to check the current page or `@tactile-ui fix` to correct drift. The skill inspects the app’s existing theme and components first. Its [browser audit](skills/tactile-ui/references/audit.md) uses Playwright and Chrome to discover components and compare rendered styles, safe interactions and animations with Studio in both themes. Unmapped components still need review.
+
 <details>
 <summary><strong>Generate the guide without changing the UI</strong></summary>
 

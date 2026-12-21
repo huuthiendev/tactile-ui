@@ -9,7 +9,7 @@ const {styles,modes,rates}=require(path.join(skill,'references/presets.json'))
 
 // The installed skill must work without the Studio project or application assets.
 const files=fs.readdirSync(skill,{recursive:true}).filter(f=>fs.statSync(path.join(skill,f)).isFile())
-assert.deepEqual(files.sort(),['SKILL.md','agents/openai.yaml','references/TACTITLE.md','references/presets.json','scripts/guide.cjs'])
+assert.deepEqual(files.sort(),['SKILL.md','agents/openai.yaml','references/TACTITLE.md','references/audit.md','references/presets.json','scripts/audit.cjs','scripts/discover.cjs','scripts/guide.cjs','scripts/inspect.cjs','scripts/interact.cjs','scripts/preview.cjs'])
 for(const cmd of ['Apply Unknown + Glide','Apply Float + Faster','Apply Float + Glide (3×)'])assert.throws(()=>resolvePreset(cmd))
 assert.equal(resolvePreset('$tactile-ui Apply Halo + Fold').motion,'flip')
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'guide-only-'))

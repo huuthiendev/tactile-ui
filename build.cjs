@@ -44,7 +44,7 @@ for(const [,key,label,hint,factor,curve] of motion.matchAll(/^ (\w+):\['([^']+)'
  modes[key]={label,hint,factor:Number(factor),curve}
 }
 const rates=studio.match(/\$\{\[([.\d,]+)\]\.map\(v=>'<button data-pace/)[1].split(',').map(Number)
-require('./gallery-metrics.cjs')(styles).then(measured=>{
+require('./gallery-metrics.cjs')(styles).then(({result:measured,playback,interactions})=>{
  for(const key of Object.keys(styles))Object.assign(styles[key],measured[key])
- fs.writeFileSync('skills/tactile-ui/references/presets.json',JSON.stringify({styles,modes,rates},null,2)+'\n')
+ fs.writeFileSync('skills/tactile-ui/references/presets.json',JSON.stringify({styles,modes,rates,playback,interactions},null,2)+'\n')
 }).catch(error=>{console.error(error);process.exitCode=1})

@@ -1,6 +1,6 @@
 ---
 name: tactile-ui
-description: Create or update a project's TACTITLE.md design guide from a Tactile Studio selection. Follow the saved guide for UI components, pages and design changes, including @tactile-ui and $tactile-ui commands.
+description: Apply a Tactile Studio selection, audit a rendered UI against its TACTITLE.md preset or fix design drift. Follow the saved guide for UI components, pages and design changes, including @tactile-ui and $tactile-ui commands.
 ---
 
 # Tactile UI
@@ -12,6 +12,12 @@ Read applicable project instructions and the nearest TACTITLE.md. Check scope, e
 - **Existing guide** — Use it directly for new or changed UI. Skip generation unless the user asks to change the saved design. If an instruction link is missing, restore it in the applicable project instruction file without replacing existing guidance.
 - **Initial setup or explicit preset change** — Follow the setup below. A local exception belongs in project decisions. Keep the broader preset intact.
 - **One-off preview** — Respect requests for temporary work. Keep any temporary guide outside the project.
+
+## Discover the app before editing
+
+Run `node scripts/inspect.cjs /absolute/path/to/app` from the skill directory. This lists candidates, not confirmed ownership. Trace the target route through its imports. Check workspace boundaries, manifests and lockfiles, aliases, the active theme provider and dark-mode switch, fonts, UI library, portals, shared controls and tests. Confirm which screens share the affected styles. Preserve their behavior and scope overrides to the request. In a monorepo, inspect the package and relevant shared packages separately.
+
+For **audit**, keep the app read-only. Use automatic discovery and report differences against the saved guide. For **fix**, reproduce deviations first, correct the owning tokens or components within scope and verify again. If no saved design is available, ask for the intended preset. Never silently change the selection.
 
 ## Set up the project guide
 
@@ -33,4 +39,6 @@ node scripts/guide.cjs 'Orbit + Cascade (1×)' "/absolute/path/to/app"
 
 Use the guide as the design specification. Compose the application's own controls, tokens and animation utilities. Define missing patterns in the project's existing stack. Avoid introducing a second component library or a parallel theme. Keep both themes together and respect reduced motion.
 
-Check the affected UI against the guide in both themes, at narrow and wide widths, including relevant interactions. Verify the saved design and implementation agree. Report any intentional exceptions and untested states.
+Map every changed role to the existing theme and shared controls. Use semantic variables for both modes, including chart series, interaction states and portaled content. Apply fonts with real weights. Use shared motion settings and cancel active effects for reduced motion. Preserve the stack, state, routes and data. Keep app implementation in the app.
+
+For rendered UI, follow [the browser audit](references/audit.md) before delivery. Run it against a real build, repair mismatches within scope and rerun. Use optional selector overrides for ambiguous roles only. Inspect the reported interactions, failures and skips. Check relevant skipped states directly. Report measured coverage, exceptions and unverified states. Never weaken a check to make the result pass.

@@ -40,7 +40,7 @@ function cascadeTiming(speed){
 }
 function guide(command){
  const {look,motion:mode,speed,tempo,curve}=resolvePreset(command)
- const {label:style,direction,light,dark,type:font,metrics}=styles[look]
+ const {label:style,direction,light,dark,type:font,metrics,tableLayout}=styles[look]
  const {label:name,hint}=modes[mode]
  const roles={bg:'Canvas',card:'Card',well:'Recessed',raised:'Raised',fg:'Text',dim:'Secondary text',line:'Divider',ink:'Action',inv:'On action',accent:'Accent',positive:'Success',warning:'Warning',error:'Error',info:'Info',series2:'Series 2',series3:'Series 3',series4:'Series 4'}
  const tokens=Object.keys(roles).filter(k=>light[k]).map(k=>'| '+roles[k]+' | `--'+k+'` | '+light[k]+' | '+(dark[k]||light[k])+' |').join('\n')
@@ -49,7 +49,7 @@ function guide(command){
  const timing=mode==='still'?'Still disables decorative animations and transitions. Apply state changes immediately.':
   hint+'. Use '+name+' at '+speed+'×. CSS tempo is '+Number(tempo.toFixed(5))+' with `'+curve+'`. Multiply base durations by tempo once. Use the project motion system.\n\n'+
   'Base times are 430ms for card entry, 335ms to expand and 245ms to collapse measured details, and 920ms for a standard curve reveal. '+
-  ({cascade:'Stagger successive cards by '+(64.6/speed)+'ms, capped at '+(408/speed)+'ms. On a table replay, move up 9px over '+(382.5/speed)+'ms with '+(63/speed)+'ms between the first ten rows.',flip:'Reveal from the top edge with 620px perspective and rotateX from −57° to 0°.',fade:'Use opacity alone. Suppress stagger and translation.',snap:'Use a short 4px vertical entrance.',glide:'Enter from 22px left.',elastic:'Use scale for entrances and ease-out for bounded dimensions.',tactile:'Preserve the component-specific spring and easing.'})[mode]
+  ({cascade:'Final card entry duration is '+Number((451.5/speed).toFixed(3))+'ms. The following delays are already scaled. Stagger successive cards by '+(64.6/speed)+'ms, capped at '+(408/speed)+'ms. On a table replay, move up 9px over '+(382.5/speed)+'ms with '+(63/speed)+'ms between the first ten rows.',flip:'Reveal from the top edge with 620px perspective and rotateX from −57° to 0°.',fade:'Use opacity alone. Suppress stagger and translation.',snap:'Use a short 4px vertical entrance.',glide:'Enter from 22px left.',elastic:'Use scale for entrances and ease-out for bounded dimensions.',tactile:'Preserve the component-specific spring and easing.'})[mode]
  const surface=light.surface||'0 0 0 1px #17170e08, 0 1px 3px #16161008, 0 5px 12px #16161004'
  const night=dark.surface||(look==='luma'?'inset 0 0 0 1px var(--line), 0 5px 15px #0001':surface)
  const [size,weight,tracking]=metrics['Card heading']
@@ -64,7 +64,11 @@ function guide(command){
   ?'Use inverted ink and inverse text for toasts with a 0 10px 32px #0003 shadow. Selected pages use ink with inverse text. Keep card heading line height at 19px.'
   :'Use card and foreground for toasts with the panel shadow plus 0 12px 40px #0002. For customer avatars mix a categorical series color at 20% with the card fill and use foreground text. Tint status backgrounds at 10% of their text color.'
  const replay=mode==='cascade'?cascadeTiming(speed):''
- const values={dimensions,details,states,heading,preset,direction,tokens,geometry,font,motion:timing+replay,chart:charts[look],surface,night}
+ const layout='For the desktop orders card, set the heading line height to '+tableLayout.headingHeight+'px. Start the search field '+tableLayout.toolbarTop+'px below the outer top of the panel, including 2px above the toolbar. Leave '+tableLayout.headerGap+'px from the toolbar bottom to the header row.'
+ const controls=Object.entries(styles[look].states).map(([theme,{hover,press,checked,focus}])=>
+  '- '+theme+' mode — primary hover background '+hover.backgroundColor+', shadow '+hover.boxShadow+', opacity '+hover.opacity+'. Press scale '+press.scale+'. Use a '+focus.outlineWidth+' '+focus.outlineStyle+' '+focus.outlineColor+' keyboard focus outline with '+focus.outlineOffset+' offset. Checked boxes use '+checked.backgroundColor+' fill and '+checked.borderTopColor+' border.'
+ ).join('\n')
+ const values={dimensions,details,states,controls,layout,heading,preset,direction,tokens,geometry,font,motion:timing+replay,chart:charts[look],surface,night}
  return template.replace(/{{(\w+)}}/g,(_,k)=>{if(!values[k])throw Error('Missing guide field '+k);return values[k]})
 }
 const begin='<!-- tactile-ui:begin ',end='<!-- tactile-ui:end -->'
