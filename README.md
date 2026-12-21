@@ -5,26 +5,26 @@
 </p>
 
 <p align="center">
-  <a href="https://huuthiendev.github.io/tactile-ui-demo/"><strong>Open Studio ↗</strong></a>
+  <a href="https://huuthiendev.github.io/tactile-ui/"><strong>Open Studio ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="#quick-start">Quick start</a>
   &nbsp; · &nbsp;
   <a href="examples/Forma.html">Dashboard example</a>
 </p>
 
-[![Studio showing Orbit and Cascade in dark mode with a revenue chart and recent orders](docs/studio.png)](https://huuthiendev.github.io/tactile-ui-demo/#style=orbit&motion=cascade&speed=1&theme=dark)
+[![Studio showing Orbit and Cascade in dark mode with a revenue chart and recent orders](docs/studio.png)](https://huuthiendev.github.io/tactile-ui/#style=orbit&motion=cascade&speed=1&theme=dark)
 
 <p align="center">10 visual styles &nbsp; · &nbsp; 8 motion presets &nbsp; · &nbsp; 26 interactive demos</p>
 
 ## Quick start
 
-**1. Run this in your project and choose your agents.** Requires Node.js 20+ and Git access to this private repository.
+**1. Run this in your project and choose your agents.** Requires Node.js 20+ and Git.
 
 ```sh
 npx skills add huuthiendev/tactile-ui
 ```
 
-**2. [Open Studio](https://huuthiendev.github.io/tactile-ui-demo/)** and choose a style, motion and speed.
+**2. [Open Studio](https://huuthiendev.github.io/tactile-ui/)** and choose a style, motion and speed.
 
 **3. Start a new chat** in your coding agent with your project open and paste the prompt from Studio.
 

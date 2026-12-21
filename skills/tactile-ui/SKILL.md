@@ -49,7 +49,7 @@ If no saved design is available, ask for the intended preset. Never silently cha
 
 Accept Studio's short prompt. Apply means restyle the specified surfaces. Build means implement the requested page in the project's stack, defaulting to a dashboard. A guide-only request ends after verifying the files.
 
-Use the selected look, motion and speed. Inherit omitted choices from the current guide or an unambiguous selection. Default a new speed to 1×. If the pair is unclear, ask only for missing choices. The [Studio chooser](https://huuthiendev.github.io/tactile-ui-demo/) is optional.
+Use the selected look, motion and speed. Inherit omitted choices from the current guide or an unambiguous selection. Default a new speed to 1×. If the pair is unclear, ask only for missing choices. The [Studio chooser](https://huuthiendev.github.io/tactile-ui/) is optional.
 
 From the skill directory, pass only the selected pair and an existing target app directory. Never pass a freeform brief to the shell.
 
